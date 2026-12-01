@@ -1,0 +1,9 @@
+﻿# 依赖与构建产物
+node_modules/
+unpackage/
+.hbuilderx/
+# 系统文件
+.DS_Store
+Thumbs.db
+# uniCloud 本地调试
+uniCloud-aliyun/database/*.json.bak
