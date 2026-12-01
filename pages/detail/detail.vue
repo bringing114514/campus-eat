@@ -85,8 +85,9 @@ import EmptyState from '../../components/empty-state/empty-state.vue'
 import { getFoodById, MEALS } from '../../common/foods.js'
 import { formatDistance, walkTime } from '../../utils/format.js'
 import { useAuth } from '../../composables/useAuth.js'
+import { useFoodDetail } from '../../composables/useFoodDetail.js'
 
-const food = ref(null)
+const { food, load } = useFoodDetail()
 const faved = ref(false)
 const { toggleFav, isFav, isLogin } = useAuth()
 
@@ -102,9 +103,9 @@ const reviews = [
 	{ user: '跑操选手', star: 5, text: '下课直接冲，五分钟就能吃上。' }
 ]
 
-onLoad((options) => {
+onLoad(async (options) => {
 	const id = options && options.id
-	food.value = getFoodById(id)
+	await load(id)
 	if (food.value) {
 		faved.value = isFav(food.value._id)
 		uni.setNavigationBarTitle({ title: food.value.name })

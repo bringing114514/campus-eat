@@ -14,7 +14,7 @@
 
 			<view class="line-2">
 				<rate-star :value="item.rating" :size="22" readonly />
-				<text class="rating">{{ item.rating.toFixed(1) }}</text>
+				<text class="rating">{{ Number(item.rating || 0).toFixed(1) }}</text>
 				<text class="sep">·</text>
 				<text class="meta">{{ distanceText }}</text>
 				<text class="sep">·</text>

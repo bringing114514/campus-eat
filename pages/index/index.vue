@@ -2,11 +2,19 @@
 	<view class="page">
 		<view :style="{ height: statusBarHeight + 'px' }"></view>
 
-		<!-- 顶部：品牌 + 天气 -->
+		<!-- 顶部：品牌 -->
 		<view class="header">
-			<view class="header-left">
-				<text class="brand">今天吃啥</text>
-				<text class="brand-sub">成都学院 · 周边 {{ total }} 家</text>
+			<text class="brand">今天吃啥</text>
+			<text class="brand-sub">成都学院 · 周边 {{ total }} 家</text>
+		</view>
+
+		<!-- 场景行：时间 · 时段 + 天气 -->
+		<view class="context-row">
+			<view class="context" @tap="choosePeriod">
+				<text class="context-clock">{{ clock }}</text>
+				<text class="context-sep">·</text>
+				<text class="context-label">{{ periodLabel }}</text>
+				<text class="context-switch">切换</text>
 			</view>
 			<view class="weather">
 				<text class="weather-emoji">{{ weather.emoji }}</text>
@@ -15,14 +23,6 @@
 					<text v-if="weather.temp !== null" class="weather-temp">{{ Math.round(weather.temp) }}°C</text>
 				</view>
 			</view>
-		</view>
-
-		<!-- 场景行：时间 · 时段（可点击切换，方便演示） -->
-		<view class="context" @tap="choosePeriod">
-			<text class="context-clock">{{ clock }}</text>
-			<text class="context-sep">·</text>
-			<text class="context-label">{{ periodLabel }}</text>
-			<text class="context-switch">切换</text>
 		</view>
 		<text class="hint">{{ periodHint }}</text>
 
@@ -74,13 +74,16 @@ import FoodCard from '../../components/food-card/food-card.vue'
 import EmptyState from '../../components/empty-state/empty-state.vue'
 import { useContext } from '../../composables/useContext.js'
 import { useShake } from '../../composables/useShake.js'
-import { FOODS, MEALS } from '../../common/foods.js'
+import { MEALS } from '../../common/foods.js'
 import { pickRandom } from '../../utils/format.js'
+import { useFoodList } from '../../composables/useFoods.js'
 
 const statusBarHeight = ref(20)
-const total = FOODS.length
 const result = ref(null)
 const manualPeriod = ref('')
+
+const { list: allFoods, source: dataSource, loadAll } = useFoodList()
+const total = computed(() => allFoods.value.length)
 
 const { clock, period, periodLabel, periodHint, weather, loadWeather } = useContext()
 
@@ -88,7 +91,9 @@ const effectivePeriod = computed(() => manualPeriod.value || period.value)
 
 /** 当前时段的候选池：按距离从近到远 */
 const periodPool = computed(() =>
-	FOODS.filter((it) => it.meals.includes(effectivePeriod.value)).sort((a, b) => a.distance - b.distance)
+	allFoods.value
+		.filter((it) => (it.meals || []).includes(effectivePeriod.value))
+		.sort((a, b) => a.distance - b.distance)
 )
 
 /** 首页推荐：热门优先，其次评分 */
@@ -138,6 +143,7 @@ onMounted(() => {
 		statusBarHeight.value = 20
 	}
 	loadWeather()
+	loadAll()
 })
 
 onShow(() => {
@@ -154,10 +160,7 @@ onShow(() => {
 
 /* ---------- 头部 ---------- */
 .header {
-	display: flex;
-	align-items: flex-start;
-	justify-content: space-between;
-	padding-top: 24rpx;
+	padding-top: 76rpx;
 }
 .brand {
 	display: block;
@@ -171,6 +174,12 @@ onShow(() => {
 	margin-top: 8rpx;
 	font-size: 24rpx;
 	color: #8c8177;
+}
+.context-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 40rpx;
 }
 .weather {
 	display: flex;
@@ -204,7 +213,6 @@ onShow(() => {
 .context {
 	display: flex;
 	align-items: center;
-	margin-top: 40rpx;
 }
 .context-clock {
 	font-size: 40rpx;

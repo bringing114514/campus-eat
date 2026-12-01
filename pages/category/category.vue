@@ -26,14 +26,21 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import { onMounted } from 'vue'
 import FoodCard from '../../components/food-card/food-card.vue'
-import { FOODS, CATEGORIES } from '../../common/foods.js'
+import { CATEGORIES } from '../../common/foods.js'
+import { useFoodList } from '../../composables/useFoods.js'
 
 const active = ref('all')
+const { list: allFoods, loadAll } = useFoodList()
 
 const list = computed(() =>
-	active.value === 'all' ? FOODS : FOODS.filter((it) => it.cat === active.value)
+	active.value === 'all' ? allFoods.value : allFoods.value.filter((it) => it.cat === active.value)
 )
+
+onMounted(() => {
+	loadAll()
+})
 
 const currentName = computed(() => {
 	const c = CATEGORIES.find((x) => x.key === active.value)
@@ -48,6 +55,8 @@ function goDetail(item) {
 <style scoped>
 .head {
 	padding: 28rpx 0 24rpx;
+	display: flex;
+	flex-direction: column;
 }
 .cats {
 	display: flex;

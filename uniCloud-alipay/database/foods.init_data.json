@@ -1,0 +1,1029 @@
+﻿[
+    {
+        "name":  "一食堂 · 川味小炒",
+        "cat":  "食堂",
+        "place":  "一食堂 2F",
+        "price":  12,
+        "rating":  4.3,
+        "distance":  180,
+        "tags":  [
+                     "现炒",
+                     "下饭"
+                 ],
+        "meals":  [
+                      "lunch",
+                      "dinner"
+                  ],
+        "hours":  "10:30-19:30",
+        "cover":  "linear-gradient(135deg,#ff8a5b,#ff5f3d)",
+        "emoji":  "🌶️",
+        "intro":  "二两饭配两个小炒，师傅火大，回锅肉焦边够香。",
+        "hot":  1,
+        "location":  {
+                         "latitude":  30.7212,
+                         "longitude":  103.96079999999999
+                     },
+        "reviewCount":  175
+    },
+    {
+        "name":  "一食堂 · 面点窗口",
+        "cat":  "食堂",
+        "place":  "一食堂 1F",
+        "price":  7,
+        "rating":  4,
+        "distance":  180,
+        "tags":  [
+                     "便宜",
+                     "早餐"
+                 ],
+        "meals":  [
+                      "breakfast",
+                      "lunch"
+                  ],
+        "hours":  "06:30-13:00",
+        "cover":  "linear-gradient(135deg,#ffd29b,#ffab5e)",
+        "emoji":  "🥟",
+        "intro":  "豆浆油条包子，六点半就开，赶早八前的固定站。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7212,
+                         "longitude":  103.96079999999999
+                     },
+        "reviewCount":  182
+    },
+    {
+        "name":  "二食堂 · 砂锅饭",
+        "cat":  "食堂",
+        "place":  "二食堂 1F",
+        "price":  14,
+        "rating":  4.4,
+        "distance":  320,
+        "tags":  [
+                     "热乎",
+                     "砂锅"
+                 ],
+        "meals":  [
+                      "lunch",
+                      "dinner"
+                  ],
+        "hours":  "11:00-19:00",
+        "cover":  "linear-gradient(135deg,#f6a58a,#e2634a)",
+        "emoji":  "🍲",
+        "intro":  "冬天排队最长的一家，砂锅端上来还在冒泡。",
+        "hot":  1,
+        "location":  {
+                         "latitude":  30.7185,
+                         "longitude":  103.96159999999999
+                     },
+        "reviewCount":  189
+    },
+    {
+        "name":  "二食堂 · 卤肉饭",
+        "cat":  "食堂",
+        "place":  "二食堂 1F",
+        "price":  13,
+        "rating":  4.2,
+        "distance":  320,
+        "tags":  [
+                     "卤味",
+                     "出餐快"
+                 ],
+        "meals":  [
+                      "lunch",
+                      "dinner"
+                  ],
+        "hours":  "11:00-19:00",
+        "cover":  "linear-gradient(135deg,#e8b07a,#c8863f)",
+        "emoji":  "🍚",
+        "intro":  "卤汁浇得足，加个溏心蛋是标准配置。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7185,
+                         "longitude":  103.96159999999999
+                     },
+        "reviewCount":  16
+    },
+    {
+        "name":  "三食堂 · 自助小火锅",
+        "cat":  "食堂",
+        "place":  "三食堂 3F",
+        "price":  25,
+        "rating":  4.5,
+        "distance":  480,
+        "tags":  [
+                     "聚餐",
+                     "自助"
+                 ],
+        "meals":  [
+                      "lunch",
+                      "dinner"
+                  ],
+        "hours":  "11:00-20:00",
+        "cover":  "linear-gradient(135deg,#ff7a59,#d63b26)",
+        "emoji":  "🥘",
+        "intro":  "人均 25 吃到扶墙，宿舍聚餐首选。",
+        "hot":  1,
+        "location":  {
+                         "latitude":  30.7172,
+                         "longitude":  103.9589
+                     },
+        "reviewCount":  23
+    },
+    {
+        "name":  "三食堂 · 早餐档",
+        "cat":  "食堂",
+        "place":  "三食堂 1F",
+        "price":  6,
+        "rating":  3.9,
+        "distance":  480,
+        "tags":  [
+                     "便宜",
+                     "快手"
+                 ],
+        "meals":  [
+                      "breakfast"
+                  ],
+        "hours":  "06:30-09:30",
+        "cover":  "linear-gradient(135deg,#ffe1a8,#ffc45e)",
+        "emoji":  "🥛",
+        "intro":  "稀饭馒头鸡蛋，五块钱解决早饭。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7172,
+                         "longitude":  103.9589
+                     },
+        "reviewCount":  30
+    },
+    {
+        "name":  "后街 · 老麻抄手",
+        "cat":  "面食",
+        "place":  "后街 12 号",
+        "price":  10,
+        "rating":  4.6,
+        "distance":  260,
+        "tags":  [
+                     "麻辣",
+                     "皮薄"
+                 ],
+        "meals":  [
+                      "breakfast",
+                      "lunch"
+                  ],
+        "hours":  "07:00-14:00",
+        "cover":  "linear-gradient(135deg,#ff9a76,#f45d3f)",
+        "emoji":  "🥟",
+        "intro":  "红油抄手，麻得刚好，一碗十个不够吃。",
+        "hot":  1,
+        "location":  {
+                         "latitude":  30.7209,
+                         "longitude":  103.96209999999999
+                     },
+        "reviewCount":  37
+    },
+    {
+        "name":  "后街 · 军屯锅盔",
+        "cat":  "小吃",
+        "place":  "后街口推车",
+        "price":  6,
+        "rating":  4.7,
+        "distance":  240,
+        "tags":  [
+                     "现烤",
+                     "酥"
+                 ],
+        "meals":  [
+                      "breakfast",
+                      "night"
+                  ],
+        "hours":  "07:00-10:00 / 20:00-23:00",
+        "cover":  "linear-gradient(135deg,#f7c873,#d99b34)",
+        "emoji":  "🌮",
+        "intro":  "锅盔夹牛肉，咬下去掉渣，早起值得。",
+        "hot":  1,
+        "location":  {
+                         "latitude":  30.720599999999997,
+                         "longitude":  103.9623
+                     },
+        "reviewCount":  44
+    },
+    {
+        "name":  "后街 · 宜宾燃面",
+        "cat":  "面食",
+        "place":  "后街 8 号",
+        "price":  11,
+        "rating":  4.4,
+        "distance":  250,
+        "tags":  [
+                     "干拌",
+                     "够味"
+                 ],
+        "meals":  [
+                      "breakfast",
+                      "lunch"
+                  ],
+        "hours":  "07:00-14:00",
+        "cover":  "linear-gradient(135deg,#ffb37a,#e5743a)",
+        "emoji":  "🍜",
+        "intro":  "芽菜花生碎给得实在，拌开就是一股香。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7208,
+                         "longitude":  103.96199999999999
+                     },
+        "reviewCount":  51
+    },
+    {
+        "name":  "后街 · 肥肠粉",
+        "cat":  "川菜",
+        "place":  "后街 15 号",
+        "price":  12,
+        "rating":  4.3,
+        "distance":  250,
+        "tags":  [
+                     "肥肠",
+                     "辣"
+                 ],
+        "meals":  [
+                      "breakfast",
+                      "lunch"
+                  ],
+        "hours":  "07:00-14:00",
+        "cover":  "linear-gradient(135deg,#f08a6b,#c94f34)",
+        "emoji":  "🍜",
+        "intro":  "红薯粉滑，肥肠处理得干净，一碗顶到下午。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.721,
+                         "longitude":  103.9622
+                     },
+        "reviewCount":  168
+    },
+    {
+        "name":  "后街 · 烤冷面",
+        "cat":  "小吃",
+        "place":  "后街推车",
+        "price":  8,
+        "rating":  4.1,
+        "distance":  230,
+        "tags":  [
+                     "夜宵",
+                     "快手"
+                 ],
+        "meals":  [
+                      "night"
+                  ],
+        "hours":  "19:00-00:30",
+        "cover":  "linear-gradient(135deg,#ffc46b,#e08c2c)",
+        "emoji":  "🌯",
+        "intro":  "加双蛋加肠，夜里十一点最治愈。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.720699999999997,
+                         "longitude":  103.96239999999999
+                     },
+        "reviewCount":  175
+    },
+    {
+        "name":  "后街 · 鸡蛋灌饼",
+        "cat":  "小吃",
+        "place":  "后街口",
+        "price":  7,
+        "rating":  4,
+        "distance":  220,
+        "tags":  [
+                     "早餐",
+                     "便宜"
+                 ],
+        "meals":  [
+                      "breakfast"
+                  ],
+        "hours":  "06:40-10:00",
+        "cover":  "linear-gradient(135deg,#ffe0a3,#f2b64f)",
+        "emoji":  "🌯",
+        "intro":  "饼皮鼓起来灌蛋那一刻最好看。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.720499999999998,
+                         "longitude":  103.9622
+                     },
+        "reviewCount":  182
+    },
+    {
+        "name":  "后街 · 螺蛳粉",
+        "cat":  "小吃",
+        "place":  "后街 21 号",
+        "price":  15,
+        "rating":  4.5,
+        "distance":  280,
+        "tags":  [
+                     "重口",
+                     "上瘾"
+                 ],
+        "meals":  [
+                      "lunch",
+                      "dinner"
+                  ],
+        "hours":  "11:00-20:00",
+        "cover":  "linear-gradient(135deg,#c9d97a,#8ea832)",
+        "emoji":  "🍲",
+        "intro":  "酸笋味道飘一条街，爱吃的每周三次。",
+        "hot":  1,
+        "location":  {
+                         "latitude":  30.7211,
+                         "longitude":  103.9626
+                     },
+        "reviewCount":  189
+    },
+    {
+        "name":  "后街 · 麻辣香锅",
+        "cat":  "川菜",
+        "place":  "后街 2F",
+        "price":  28,
+        "rating":  4.6,
+        "distance":  300,
+        "tags":  [
+                     "自选",
+                     "下饭"
+                 ],
+        "meals":  [
+                      "lunch",
+                      "dinner"
+                  ],
+        "hours":  "11:00-20:30",
+        "cover":  "linear-gradient(135deg,#ff7f4f,#cf3f1f)",
+        "emoji":  "🥘",
+        "intro":  "按斤称，两个人点一小锅刚好。",
+        "hot":  1,
+        "location":  {
+                         "latitude":  30.7213,
+                         "longitude":  103.9627
+                     },
+        "reviewCount":  16
+    },
+    {
+        "name":  "后街 · 钵钵鸡",
+        "cat":  "小吃",
+        "place":  "后街 5 号",
+        "price":  16,
+        "rating":  4.4,
+        "distance":  270,
+        "tags":  [
+                     "冷串",
+                     "冰啤"
+                 ],
+        "meals":  [
+                      "night"
+                  ],
+        "hours":  "17:00-23:30",
+        "cover":  "linear-gradient(135deg,#ff9d7a,#e0553a)",
+        "emoji":  "🌶️",
+        "intro":  "红油里泡着的藤椒味，配冰粉是绝配。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7209,
+                         "longitude":  103.96249999999999
+                     },
+        "reviewCount":  23
+    },
+    {
+        "name":  "后街 · 铁板炒饭",
+        "cat":  "快餐",
+        "place":  "后街 18 号",
+        "price":  12,
+        "rating":  4,
+        "distance":  260,
+        "tags":  [
+                     "锅气",
+                     "快"
+                 ],
+        "meals":  [
+                      "lunch",
+                      "night"
+                  ],
+        "hours":  "10:30-23:00",
+        "cover":  "linear-gradient(135deg,#f5b25e,#d4822a)",
+        "emoji":  "🍚",
+        "intro":  "铁板滋滋响，锅巴是灵魂。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7212,
+                         "longitude":  103.9623
+                     },
+        "reviewCount":  30
+    },
+    {
+        "name":  "后街 · 新疆炒米粉",
+        "cat":  "快餐",
+        "place":  "后街 24 号",
+        "price":  18,
+        "rating":  4.6,
+        "distance":  290,
+        "tags":  [
+                     "辣",
+                     "有嚼劲"
+                 ],
+        "meals":  [
+                      "lunch",
+                      "dinner"
+                  ],
+        "hours":  "11:00-20:00",
+        "cover":  "linear-gradient(135deg,#ff8f5a,#e04b16)",
+        "emoji":  "🍜",
+        "intro":  "酱料厚，微辣已经够劲，别点特辣。",
+        "hot":  1,
+        "location":  {
+                         "latitude":  30.7214,
+                         "longitude":  103.96249999999999
+                     },
+        "reviewCount":  37
+    },
+    {
+        "name":  "后街 · 黄焖鸡米饭",
+        "cat":  "快餐",
+        "place":  "后街 20 号",
+        "price":  16,
+        "rating":  3.9,
+        "distance":  285,
+        "tags":  [
+                     "套餐",
+                     "管饱"
+                 ],
+        "meals":  [
+                      "lunch",
+                      "dinner"
+                  ],
+        "hours":  "10:30-20:30",
+        "cover":  "linear-gradient(135deg,#e8a860,#c07c2c)",
+        "emoji":  "🍗",
+        "intro":  "二十块一份带汤，米饭免费续。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7213,
+                         "longitude":  103.96239999999999
+                     },
+        "reviewCount":  44
+    },
+    {
+        "name":  "后街 · 沙县小吃",
+        "cat":  "快餐",
+        "place":  "后街 10 号",
+        "price":  10,
+        "rating":  3.7,
+        "distance":  240,
+        "tags":  [
+                     "便宜",
+                     "全天"
+                 ],
+        "meals":  [
+                      "breakfast",
+                      "lunch",
+                      "night"
+                  ],
+        "hours":  "07:00-23:00",
+        "cover":  "linear-gradient(135deg,#d9d9d9,#a8a8a8)",
+        "emoji":  "🥟",
+        "intro":  "拌面扁肉，凌晨也能吃上一口热的。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7208,
+                         "longitude":  103.96209999999999
+                     },
+        "reviewCount":  51
+    },
+    {
+        "name":  "后街 · 兰州拉面",
+        "cat":  "面食",
+        "place":  "后街 16 号",
+        "price":  13,
+        "rating":  4.2,
+        "distance":  265,
+        "tags":  [
+                     "汤面",
+                     "清汤"
+                 ],
+        "meals":  [
+                      "breakfast",
+                      "lunch"
+                  ],
+        "hours":  "07:00-15:00",
+        "cover":  "linear-gradient(135deg,#f0cf9a,#c9a05a)",
+        "emoji":  "🍜",
+        "intro":  "拉面现拉，汤头清亮，加辣子更香。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.721,
+                         "longitude":  103.96239999999999
+                     },
+        "reviewCount":  168
+    },
+    {
+        "name":  "校门口 · 柠檬茶",
+        "cat":  "饮品",
+        "place":  "校门东侧",
+        "price":  8,
+        "rating":  4.5,
+        "distance":  120,
+        "tags":  [
+                     "解腻",
+                     "冰"
+                 ],
+        "meals":  [
+                      "lunch",
+                      "night"
+                  ],
+        "hours":  "10:00-23:00",
+        "cover":  "linear-gradient(135deg,#d9e86a,#8fb52c)",
+        "emoji":  "🧋",
+        "intro":  "手打鸭屎香，饭后一杯刚好。",
+        "hot":  1,
+        "location":  {
+                         "latitude":  30.720299999999998,
+                         "longitude":  103.96119999999999
+                     },
+        "reviewCount":  175
+    },
+    {
+        "name":  "后街 · 芋圆奶茶",
+        "cat":  "饮品",
+        "place":  "后街 7 号",
+        "price":  12,
+        "rating":  4.3,
+        "distance":  250,
+        "tags":  [
+                     "甜品",
+                     "芋圆"
+                 ],
+        "meals":  [
+                      "night"
+                  ],
+        "hours":  "11:00-23:30",
+        "cover":  "linear-gradient(135deg,#e0c3a0,#b98d63)",
+        "emoji":  "🧋",
+        "intro":  "芋圆现煮，热的比冰的好吃。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7208,
+                         "longitude":  103.96199999999999
+                     },
+        "reviewCount":  182
+    },
+    {
+        "name":  "后街 · 鲜果捞",
+        "cat":  "甜点",
+        "place":  "后街 11 号",
+        "price":  15,
+        "rating":  4.4,
+        "distance":  255,
+        "tags":  [
+                     "清爽",
+                     "水果"
+                 ],
+        "meals":  [
+                      "night"
+                  ],
+        "hours":  "12:00-23:00",
+        "cover":  "linear-gradient(135deg,#ffd6e0,#f28ba5)",
+        "emoji":  "🍧",
+        "intro":  "现切水果铺满一碗，夏天续命。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7209,
+                         "longitude":  103.96209999999999
+                     },
+        "reviewCount":  189
+    },
+    {
+        "name":  "后街 · 手作豆花",
+        "cat":  "甜点",
+        "place":  "后街 3 号",
+        "price":  7,
+        "rating":  4.6,
+        "distance":  245,
+        "tags":  [
+                     "豆花",
+                     "红糖"
+                 ],
+        "meals":  [
+                      "night"
+                  ],
+        "hours":  "15:00-23:00",
+        "cover":  "linear-gradient(135deg,#fff0c9,#e8cc84)",
+        "emoji":  "🍮",
+        "intro":  "红糖豆花，甜度刚好不齁。",
+        "hot":  1,
+        "location":  {
+                         "latitude":  30.720599999999997,
+                         "longitude":  103.9619
+                     },
+        "reviewCount":  16
+    },
+    {
+        "name":  "后街 · 手工冰粉",
+        "cat":  "甜点",
+        "place":  "后街口",
+        "price":  6,
+        "rating":  4.7,
+        "distance":  240,
+        "tags":  [
+                     "解辣",
+                     "便宜"
+                 ],
+        "meals":  [
+                      "night"
+                  ],
+        "hours":  "17:00-00:00",
+        "cover":  "linear-gradient(135deg,#d6ecff,#8fbde8)",
+        "emoji":  "🍧",
+        "intro":  "吃完火锅来一碗，冰粉加醪糟才对。",
+        "hot":  1,
+        "location":  {
+                         "latitude":  30.720599999999997,
+                         "longitude":  103.9622
+                     },
+        "reviewCount":  23
+    },
+    {
+        "name":  "三食堂 · 酸奶站",
+        "cat":  "饮品",
+        "place":  "三食堂 1F",
+        "price":  9,
+        "rating":  4.2,
+        "distance":  480,
+        "tags":  [
+                     "健康",
+                     "低糖"
+                 ],
+        "meals":  [
+                      "breakfast",
+                      "lunch"
+                  ],
+        "hours":  "08:00-19:00",
+        "cover":  "linear-gradient(135deg,#ffe9f0,#f5b7c8)",
+        "emoji":  "🥛",
+        "intro":  "现打酸奶配麦片，减脂期的选择。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7172,
+                         "longitude":  103.9589
+                     },
+        "reviewCount":  30
+    },
+    {
+        "name":  "后街 · 夜宵烧烤",
+        "cat":  "烧烤",
+        "place":  "后街西段",
+        "price":  30,
+        "rating":  4.5,
+        "distance":  340,
+        "tags":  [
+                     "聚餐",
+                     "撸串"
+                 ],
+        "meals":  [
+                      "night"
+                  ],
+        "hours":  "18:00-02:00",
+        "cover":  "linear-gradient(135deg,#ff8b5e,#c8391c)",
+        "emoji":  "🍢",
+        "intro":  "炭火烤，五花肉和烤茄子必点。",
+        "hot":  1,
+        "location":  {
+                         "latitude":  30.7215,
+                         "longitude":  103.96279999999999
+                     },
+        "reviewCount":  37
+    },
+    {
+        "name":  "后街 · 炸串",
+        "cat":  "烧烤",
+        "place":  "后街 9 号",
+        "price":  14,
+        "rating":  4.2,
+        "distance":  270,
+        "tags":  [
+                     "夜宵",
+                     "现炸"
+                 ],
+        "meals":  [
+                      "night"
+                  ],
+        "hours":  "17:00-01:00",
+        "cover":  "linear-gradient(135deg,#ffb26b,#e07a24)",
+        "emoji":  "🍢",
+        "intro":  "炸完裹一层辣椒面，边走边吃。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7209,
+                         "longitude":  103.9623
+                     },
+        "reviewCount":  44
+    },
+    {
+        "name":  "后街 · 关东煮",
+        "cat":  "小吃",
+        "place":  "后街 6 号",
+        "price":  9,
+        "rating":  4,
+        "distance":  250,
+        "tags":  [
+                     "暖",
+                     "便宜"
+                 ],
+        "meals":  [
+                      "night"
+                  ],
+        "hours":  "16:00-00:00",
+        "cover":  "linear-gradient(135deg,#f7d9a8,#cfa055)",
+        "emoji":  "🍢",
+        "intro":  "萝卜炖得入味，汤可以续。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7208,
+                         "longitude":  103.96209999999999
+                     },
+        "reviewCount":  51
+    },
+    {
+        "name":  "后街 · 炸鸡啤酒",
+        "cat":  "烧烤",
+        "place":  "后街 2F",
+        "price":  26,
+        "rating":  4.1,
+        "distance":  300,
+        "tags":  [
+                     "夜宵",
+                     "聚餐"
+                 ],
+        "meals":  [
+                      "night"
+                  ],
+        "hours":  "18:00-01:30",
+        "cover":  "linear-gradient(135deg,#f2b23c,#c47f16)",
+        "emoji":  "🍗",
+        "intro":  "半只炸鸡配两瓶，宿舍局标配。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7213,
+                         "longitude":  103.9626
+                     },
+        "reviewCount":  168
+    },
+    {
+        "name":  "校外 · 川味家常菜",
+        "cat":  "川菜",
+        "place":  "百叶路 88 号",
+        "price":  22,
+        "rating":  4.5,
+        "distance":  620,
+        "tags":  [
+                     "聚餐",
+                     "家常"
+                 ],
+        "meals":  [
+                      "lunch",
+                      "dinner"
+                  ],
+        "hours":  "10:30-21:00",
+        "cover":  "linear-gradient(135deg,#ff8d63,#d4451f)",
+        "emoji":  "🥘",
+        "intro":  "回锅肉和麻婆豆腐做得像家里。",
+        "hot":  1,
+        "location":  {
+                         "latitude":  30.7226,
+                         "longitude":  103.9634
+                     },
+        "reviewCount":  175
+    },
+    {
+        "name":  "校外 · 老麻抄手二店",
+        "cat":  "面食",
+        "place":  "百叶路 62 号",
+        "price":  11,
+        "rating":  4.4,
+        "distance":  650,
+        "tags":  [
+                     "抄手",
+                     "红油"
+                 ],
+        "meals":  [
+                      "breakfast",
+                      "lunch"
+                  ],
+        "hours":  "07:00-14:00",
+        "cover":  "linear-gradient(135deg,#ff9a76,#e4553a)",
+        "emoji":  "🥟",
+        "intro":  "后街那家的分店，座位宽敞些。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7227,
+                         "longitude":  103.9636
+                     },
+        "reviewCount":  182
+    },
+    {
+        "name":  "校外 · 自助烤肉",
+        "cat":  "烧烤",
+        "place":  "百叶路 120 号",
+        "price":  45,
+        "rating":  4.3,
+        "distance":  700,
+        "tags":  [
+                     "自助",
+                     "聚餐"
+                 ],
+        "meals":  [
+                      "dinner",
+                      "night"
+                  ],
+        "hours":  "16:00-23:00",
+        "cover":  "linear-gradient(135deg,#e07b4f,#a83c1a)",
+        "emoji":  "🍖",
+        "intro":  "人均 45，适合六人以上组局。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7229,
+                         "longitude":  103.9639
+                     },
+        "reviewCount":  189
+    },
+    {
+        "name":  "校外 · 石锅拌饭",
+        "cat":  "快餐",
+        "place":  "百叶路 75 号",
+        "price":  19,
+        "rating":  4.2,
+        "distance":  680,
+        "tags":  [
+                     "韩式",
+                     "锅巴"
+                 ],
+        "meals":  [
+                      "lunch",
+                      "dinner"
+                  ],
+        "hours":  "11:00-20:30",
+        "cover":  "linear-gradient(135deg,#f0a35c,#c46f22)",
+        "emoji":  "🍚",
+        "intro":  "石锅烫，拌开有锅巴，酱别全倒。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7228,
+                         "longitude":  103.96369999999999
+                     },
+        "reviewCount":  16
+    },
+    {
+        "name":  "校外 · 牛肉面",
+        "cat":  "面食",
+        "place":  "百叶路 51 号",
+        "price":  15,
+        "rating":  4.4,
+        "distance":  640,
+        "tags":  [
+                     "汤浓",
+                     "牛肉厚"
+                 ],
+        "meals":  [
+                      "breakfast",
+                      "lunch"
+                  ],
+        "hours":  "07:00-14:30",
+        "cover":  "linear-gradient(135deg,#e8c088,#bd8a42)",
+        "emoji":  "🍜",
+        "intro":  "牛肉片给得厚，汤头熬了一夜。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7227,
+                         "longitude":  103.9635
+                     },
+        "reviewCount":  23
+    },
+    {
+        "name":  "校外 · 麻辣烫",
+        "cat":  "小吃",
+        "place":  "百叶路 69 号",
+        "price":  17,
+        "rating":  4.1,
+        "distance":  660,
+        "tags":  [
+                     "自选",
+                     "热乎"
+                 ],
+        "meals":  [
+                      "lunch",
+                      "dinner"
+                  ],
+        "hours":  "10:30-22:00",
+        "cover":  "linear-gradient(135deg,#ff9d6b,#d4552a)",
+        "emoji":  "🍲",
+        "intro":  "按签子算钱，两个人五十能吃饱。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7228,
+                         "longitude":  103.9636
+                     },
+        "reviewCount":  30
+    },
+    {
+        "name":  "校外 · 煲仔饭",
+        "cat":  "快餐",
+        "place":  "百叶路 92 号",
+        "price":  20,
+        "rating":  4.3,
+        "distance":  690,
+        "tags":  [
+                     "锅巴",
+                     "腊味"
+                 ],
+        "meals":  [
+                      "lunch",
+                      "dinner"
+                  ],
+        "hours":  "11:00-20:00",
+        "cover":  "linear-gradient(135deg,#e0a15c,#a86a20)",
+        "emoji":  "🍚",
+        "intro":  "腊味煲仔饭，锅巴刮干净才过瘾。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7229,
+                         "longitude":  103.96379999999999
+                     },
+        "reviewCount":  37
+    },
+    {
+        "name":  "校外 · 酸菜鱼",
+        "cat":  "川菜",
+        "place":  "百叶路 140 号",
+        "price":  38,
+        "rating":  4.6,
+        "distance":  720,
+        "tags":  [
+                     "聚餐",
+                     "下饭"
+                 ],
+        "meals":  [
+                      "dinner"
+                  ],
+        "hours":  "11:00-21:00",
+        "cover":  "linear-gradient(135deg,#ffd76b,#d4981c)",
+        "emoji":  "🐟",
+        "intro":  "一锅够三人，酸菜比鱼还抢手。",
+        "hot":  1,
+        "location":  {
+                         "latitude":  30.723,
+                         "longitude":  103.96409999999999
+                     },
+        "reviewCount":  44
+    },
+    {
+        "name":  "校外 · 轻食沙拉",
+        "cat":  "快餐",
+        "place":  "百叶路 44 号",
+        "price":  24,
+        "rating":  4,
+        "distance":  670,
+        "tags":  [
+                     "低卡",
+                     "清爽"
+                 ],
+        "meals":  [
+                      "lunch"
+                  ],
+        "hours":  "10:00-20:00",
+        "cover":  "linear-gradient(135deg,#c9e8b0,#7fb95c)",
+        "emoji":  "🥗",
+        "intro":  "鸡胸配藜麦，减脂期唯一选择。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7227,
+                         "longitude":  103.9634
+                     },
+        "reviewCount":  51
+    },
+    {
+        "name":  "校外 · 手工水饺",
+        "cat":  "面食",
+        "place":  "百叶路 58 号",
+        "price":  16,
+        "rating":  4.5,
+        "distance":  655,
+        "tags":  [
+                     "现包",
+                     "管饱"
+                 ],
+        "meals":  [
+                      "lunch",
+                      "dinner"
+                  ],
+        "hours":  "10:00-20:00",
+        "cover":  "linear-gradient(135deg,#ffe6c2,#e0b273)",
+        "emoji":  "🥟",
+        "intro":  "现包现煮，韭菜鸡蛋是招牌。",
+        "hot":  0,
+        "location":  {
+                         "latitude":  30.7227,
+                         "longitude":  103.9635
+                     },
+        "reviewCount":  168
+    }
+]
