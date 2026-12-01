@@ -1,9 +1,10 @@
 import { ref, computed } from 'vue'
+import { userApi, setToken, getToken } from '../api/cloud.js'
 
 const STORAGE_KEY = 'campus_eat_user'
 const FAV_KEY = 'campus_eat_fav'
 
-/** 模块级单例：所有页面共享同一份登录态 */
+/** 模块级单例：所有页面共享同一份登录态与收藏 */
 const user = ref(uni.getStorageSync(STORAGE_KEY) || null)
 const favorites = ref(uni.getStorageSync(FAV_KEY) || [])
 
@@ -14,29 +15,48 @@ function persist() {
 
 /**
  * 登录态与收藏管理
- * 当前实现：本地存储（uniCloud 服务空间就绪后，内部替换为云函数调用，对外接口不变）
+ * 优先走 uniCloud 云函数；云不可用时自动降级到本地存储（保证演示不中断）
  */
 export function useAuth() {
 	const isLogin = computed(() => !!user.value)
 
-	function login({ phone, password }) {
+	async function login({ phone, password }) {
+		const cloud = await userApi.login({ phone, password })
+		if (cloud) {
+			if (cloud.code !== 0) throw new Error(cloud.msg || '登录失败')
+			setToken(cloud.data.token)
+			user.value = cloud.data.user
+			persist()
+			return user.value
+		}
+		// —— 降级：本地账号表 ——
 		return new Promise((resolve, reject) => {
-			// —— 云函数挂载点 ——
-			// 云服务空间就绪后改为：
-			// uniCloud.callFunction({ name: 'user-center', data: { action: 'login', phone, password } })
 			setTimeout(() => {
 				const accounts = uni.getStorageSync('campus_eat_accounts') || []
 				const hit = accounts.find((a) => a.phone === phone)
 				if (!hit) return reject(new Error('该手机号还没注册'))
 				if (hit.password !== password) return reject(new Error('密码不对'))
-				user.value = { _id: hit._id, phone: hit.phone, nickname: hit.nickname, avatar: hit.avatar || '' }
+				user.value = {
+					_id: hit._id,
+					phone: hit.phone,
+					nickname: hit.nickname,
+					avatar: hit.avatar || ''
+				}
 				persist()
 				resolve(user.value)
-			}, 320)
+			}, 260)
 		})
 	}
 
-	function register({ phone, password, nickname }) {
+	async function register({ phone, password, nickname }) {
+		const cloud = await userApi.register({ phone, password, nickname })
+		if (cloud) {
+			if (cloud.code !== 0) throw new Error(cloud.msg || '注册失败')
+			setToken(cloud.data.token)
+			user.value = cloud.data.user
+			persist()
+			return user.value
+		}
 		return new Promise((resolve, reject) => {
 			setTimeout(() => {
 				const accounts = uni.getStorageSync('campus_eat_accounts') || []
@@ -56,22 +76,42 @@ export function useAuth() {
 				user.value = { _id: account._id, phone, nickname, avatar: '' }
 				persist()
 				resolve(user.value)
-			}, 320)
+			}, 260)
 		})
 	}
 
 	function logout() {
 		user.value = null
+		setToken('')
 		uni.removeStorageSync(STORAGE_KEY)
 	}
 
-	function updateProfile(patch) {
-		if (!user.value) return
-		user.value = { ...user.value, ...patch }
+	async function updateProfile(patch) {
+		if (!user.value) return null
+		const cloud = await userApi.updateProfile(patch)
+		if (cloud && cloud.code === 0) {
+			user.value = cloud.data
+		} else {
+			user.value = { ...user.value, ...patch }
+		}
 		persist()
+		return user.value
 	}
 
-	function toggleFav(id) {
+	async function toggleFav(id) {
+		const cloud = await userApi.favToggle(id)
+		if (cloud && cloud.code === 0) {
+			const faved = cloud.data.faved
+			if (faved) {
+				if (!favorites.value.includes(id)) favorites.value.push(id)
+			} else {
+				const i = favorites.value.indexOf(id)
+				if (i >= 0) favorites.value.splice(i, 1)
+			}
+			persist()
+			return faved
+		}
+		// 降级：本地
 		const idx = favorites.value.indexOf(id)
 		if (idx >= 0) favorites.value.splice(idx, 1)
 		else favorites.value.push(id)

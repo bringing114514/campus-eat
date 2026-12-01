@@ -1,0 +1,88 @@
+{
+	"bsonType": "object",
+	"required": ["name", "cat", "price"],
+	"permission": {
+		"read": true,
+		"create": false,
+		"update": false,
+		"delete": false
+	},
+	"properties": {
+		"_id": {
+			"description": "店铺 ID"
+		},
+		"name": {
+			"bsonType": "string",
+			"description": "店铺名称",
+			"maxLength": 40
+		},
+		"cat": {
+			"bsonType": "string",
+			"description": "分类：食堂/川菜/面食/小吃/快餐/烧烤/饮品/甜点"
+		},
+		"place": {
+			"bsonType": "string",
+			"description": "位置描述"
+		},
+		"price": {
+			"bsonType": "int",
+			"description": "人均价格（元）",
+			"minimum": 1,
+			"maximum": 200
+		},
+		"rating": {
+			"bsonType": "double",
+			"description": "平均评分 0-5",
+			"minimum": 0,
+			"maximum": 5
+		},
+		"distance": {
+			"bsonType": "int",
+			"description": "距校园中心距离（米）"
+		},
+		"tags": {
+			"bsonType": "array",
+			"description": "口味标签",
+			"arrayType": "string"
+		},
+		"meals": {
+			"bsonType": "array",
+			"description": "适合时段：breakfast/lunch/dinner/night",
+			"arrayType": "string"
+		},
+		"hours": {
+			"bsonType": "string",
+			"description": "营业时间"
+		},
+		"cover": {
+			"bsonType": "string",
+			"description": "封面渐变色值"
+		},
+		"emoji": {
+			"bsonType": "string",
+			"description": "封面图标"
+		},
+		"intro": {
+			"bsonType": "string",
+			"description": "一句话推荐",
+			"maxLength": 120
+		},
+		"hot": {
+			"bsonType": "int",
+			"description": "是否同学常点：1 是 / 0 否",
+			"enum": [0, 1]
+		},
+		"location": {
+			"bsonType": "object",
+			"description": "经纬度",
+			"properties": {
+				"latitude": { "bsonType": "double" },
+				"longitude": { "bsonType": "double" }
+			}
+		},
+		"reviewCount": {
+			"bsonType": "int",
+			"description": "评价条数"
+		}
+	}
+}

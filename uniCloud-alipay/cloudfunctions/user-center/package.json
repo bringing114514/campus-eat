@@ -1,0 +1,7 @@
+{
+	"name": "user-center",
+	"version": "1.0.0",
+	"description": "用户注册 / 登录 / 资料 CRUD",
+	"main": "index.js",
+	"dependencies": {}
+}

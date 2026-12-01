@@ -1,0 +1,27 @@
+{
+	"bsonType": "object",
+	"required": ["userId", "foodId"],
+	"permission": {
+		"read": false,
+		"create": false,
+		"update": false,
+		"delete": false
+	},
+	"properties": {
+		"_id": {
+			"description": "收藏记录 ID"
+		},
+		"userId": {
+			"bsonType": "string",
+			"description": "用户 ID（关联 users._id）"
+		},
+		"foodId": {
+			"bsonType": "string",
+			"description": "店铺 ID（关联 foods._id）"
+		},
+		"createdAt": {
+			"bsonType": "timestamp",
+			"description": "收藏时间"
+		}
+	}
+}

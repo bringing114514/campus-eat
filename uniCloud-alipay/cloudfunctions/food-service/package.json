@@ -1,0 +1,7 @@
+{
+	"name": "food-service",
+	"version": "1.0.0",
+	"description": "店铺列表 / 详情 / 收藏 CRUD / 种子数据初始化",
+	"main": "index.js",
+	"dependencies": {}
+}
