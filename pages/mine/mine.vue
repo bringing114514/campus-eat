@@ -88,12 +88,17 @@
 
 <script setup>
 import { computed, ref } from 'vue'
+import { onShow } from '@dcloudio/uni-app'
 import EmptyState from '../../components/empty-state/empty-state.vue'
 import { getFoodById } from '../../common/foods.js'
 import { useAuth } from '../../composables/useAuth.js'
 
-const { user, isLogin, favorites, logout, updateProfile, toggleFav } = useAuth()
+const { user, isLogin, favorites, logout, updateProfile, toggleFav, syncFromStorage } = useAuth()
 const reviewsCount = ref(0)
+
+onShow(() => {
+	syncFromStorage()
+})
 
 const favList = computed(() => favorites.value.map((id) => getFoodById(id)).filter(Boolean))
 
@@ -121,9 +126,9 @@ function removeFav(item) {
 	uni.showModal({
 		title: '取消收藏',
 		content: `不再收藏「${item.name}」？`,
-		success: (r) => {
+		success: async (r) => {
 			if (r.confirm) {
-				toggleFav(item._id)
+				await toggleFav(item._id)
 				uni.showToast({ title: '已删除', icon: 'none' })
 			}
 		}
@@ -135,9 +140,9 @@ function changeAvatar() {
 		count: 1,
 		sizeType: ['compressed'],
 		sourceType: ['album', 'camera'],
-		success: (res) => {
+		success: async (res) => {
 			const path = res.tempFilePaths[0]
-			updateProfile({ avatar: path })
+			await updateProfile({ avatar: path })
 			uni.showToast({ title: '头像已更新', icon: 'none' })
 		},
 		fail: (err) => {
@@ -153,14 +158,14 @@ function editNickname() {
 		editable: true,
 		placeholderText: '2-12 个字',
 		content: user.value.nickname,
-		success: (r) => {
+		success: async (r) => {
 			if (!r.confirm) return
 			const v = (r.content || '').trim()
 			if (v.length < 2 || v.length > 12) {
 				uni.showToast({ title: '昵称需 2-12 个字', icon: 'none' })
 				return
 			}
-			updateProfile({ nickname: v })
+			await updateProfile({ nickname: v })
 			uni.showToast({ title: '已保存', icon: 'success' })
 		}
 	})

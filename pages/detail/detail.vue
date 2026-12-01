@@ -112,7 +112,7 @@ onLoad(async (options) => {
 	}
 })
 
-function onFav() {
+async function onFav() {
 	if (!isLogin.value) {
 		uni.showModal({
 			title: '还没登录',
@@ -123,8 +123,9 @@ function onFav() {
 		})
 		return
 	}
-	faved.value = toggleFav(food.value._id)
-	uni.showToast({ title: faved.value ? '已收藏' : '已取消', icon: 'none' })
+	const result = await toggleFav(food.value._id)
+	faved.value = result
+	uni.showToast({ title: result ? '已收藏' : '已取消', icon: 'none' })
 }
 
 function copyAddress() {

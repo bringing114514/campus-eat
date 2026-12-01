@@ -123,5 +123,14 @@ export function useAuth() {
 		return favorites.value.includes(id)
 	}
 
-	return { user, isLogin, favorites, login, register, logout, updateProfile, toggleFav, isFav }
+	/**
+	 * 小程序多页面各自打包一份模块，内存里的 ref 不跨页面共享，
+	 * 所以页面 onShow 时统一从 storage 重新读一次，保证显示一致
+	 */
+	function syncFromStorage() {
+		user.value = uni.getStorageSync(STORAGE_KEY) || null
+		favorites.value = uni.getStorageSync(FAV_KEY) || []
+	}
+
+	return { user, isLogin, favorites, login, register, logout, updateProfile, toggleFav, isFav, syncFromStorage }
 }
