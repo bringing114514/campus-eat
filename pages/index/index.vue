@@ -119,7 +119,7 @@ function handleShake() {
 }
 
 function goDecision() {
-	uni.navigateTo({ url: '/pages/decision/decision' })
+	uni.switchTab({ url: '/pages/decision/decision' })
 }
 
 function goDetail(item) {

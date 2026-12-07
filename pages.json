@@ -8,17 +8,16 @@
 			}
 		},
 		{
+			"path": "pages/decision/decision",
+			"style": {
+				"navigationBarTitleText": "选一选"
+			}
+		},
+		{
 			"path": "pages/category/category",
 			"style": {
 				"navigationBarTitleText": "分类",
 				"enablePullDownRefresh": true
-			}
-		},
-		{
-			"path": "pages/nearby/nearby",
-			"style": {
-				"navigationStyle": "custom",
-				"navigationBarTitleText": "附近"
 			}
 		},
 		{
@@ -31,12 +30,6 @@
 			"path": "pages/detail/detail",
 			"style": {
 				"navigationBarTitleText": "店铺详情"
-			}
-		},
-		{
-			"path": "pages/decision/decision",
-			"style": {
-				"navigationBarTitleText": "今天吃啥"
 			}
 		},
 		{
@@ -53,28 +46,28 @@
 		}
 	],
 	"tabBar": {
-		"color": "#a8a29e",
+		"color": "#A79E95",
 		"selectedColor": "#e8552d",
 		"backgroundColor": "#FFFFFF",
 		"borderStyle": "white",
 		"list": [
 			{
 				"pagePath": "pages/index/index",
-				"text": "今天吃啥",
+				"text": "摇一摇",
 				"iconPath": "static/tabbar/home.png",
 				"selectedIconPath": "static/tabbar/home-on.png"
+			},
+			{
+				"pagePath": "pages/decision/decision",
+				"text": "选一选",
+				"iconPath": "static/tabbar/filter.png",
+				"selectedIconPath": "static/tabbar/filter-on.png"
 			},
 			{
 				"pagePath": "pages/category/category",
 				"text": "分类",
 				"iconPath": "static/tabbar/grid.png",
 				"selectedIconPath": "static/tabbar/grid-on.png"
-			},
-			{
-				"pagePath": "pages/nearby/nearby",
-				"text": "附近",
-				"iconPath": "static/tabbar/pin.png",
-				"selectedIconPath": "static/tabbar/pin-on.png"
 			},
 			{
 				"pagePath": "pages/mine/mine",
@@ -87,7 +80,7 @@
 	"globalStyle": {
 		"navigationBarTextStyle": "black",
 		"navigationBarTitleText": "今天吃啥",
-		"navigationBarBackgroundColor": "#f7f6f3",
+		"navigationBarBackgroundColor": "#FFF8F3",
 		"backgroundColor": "#f7f6f3"
 	},
 	"uniIdRouter": {}

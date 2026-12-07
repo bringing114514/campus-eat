@@ -98,7 +98,7 @@
 
 <script setup>
 import { ref, reactive, computed } from 'vue'
-import { onLoad } from '@dcloudio/uni-app'
+import { onLoad, onShow } from '@dcloudio/uni-app'
 import ChipGroup from '../../components/chip-group/chip-group.vue'
 import FoodCard from '../../components/food-card/food-card.vue'
 import { useFoodList } from '../../composables/useFoods.js'
@@ -115,6 +115,8 @@ import {
 } from '../../composables/useDecision.js'
 import { usePresets } from '../../composables/usePresets.js'
 import { getCrowd } from '../../utils/crowd.js'
+
+const PENDING_KEY = 'campus_eat_pending_cond'
 
 const { list: allFoods, loadAll } = useFoodList()
 const { presets, save, remove, syncFromStorage, summary } = usePresets()
@@ -246,17 +248,27 @@ function relaxOne() {
 	onCondChange()
 }
 
-onLoad((options) => {
+onLoad(() => {
 	syncFromStorage()
 	loadAll()
-	// 支持从外部带条件进入：?budget=b20&spicy=s2&noQueue=1&confirm=1
-	if (options) {
-		;['people', 'budget', 'spicy', 'cat', 'dist'].forEach((k) => {
-			if (options[k]) cond[k] = options[k]
-		})
-		if (options.noQueue === '1') cond.noQueue = true
-		if (options.confirm === '1') confirmed.value = true
-	}
+})
+
+/** 从别处带条件进来时，先写进 Storage，页面显示时自动应用 */
+function applyPending() {
+	const pending = uni.getStorageSync(PENDING_KEY)
+	if (!pending) return
+	uni.removeStorageSync(PENDING_KEY)
+	Object.keys(emptyCondition()).forEach((k) => {
+		if (pending[k] !== undefined) cond[k] = pending[k]
+	})
+	confirmed.value = false
+	picked.value = null
+	showList.value = false
+}
+
+onShow(() => {
+	syncFromStorage()
+	applyPending()
 })
 </script>
 
@@ -398,13 +410,14 @@ onLoad((options) => {
 	left: 0;
 	right: 0;
 	bottom: 0;
+	z-index: 100;
 	padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom) / 2);
 	background: rgba(255, 255, 255, 0.98);
 	border-top: 1rpx solid #efeae4;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	box-shadow: 0 -4rpx 20rpx rgba(28, 25, 23, 0.04);
+	box-shadow: 0 -4rpx 20rpx rgba(28, 25, 23, 0.06);
 }
 .count-label {
 	font-size: 23rpx;
