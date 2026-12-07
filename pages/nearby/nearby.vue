@@ -1,4 +1,4 @@
-﻿<template>
+<template>
 	<view class="page">
 		<view :style="{ height: statusBarHeight + 'px' }"></view>
 		<view class="head">
@@ -45,6 +45,7 @@
 import { ref, computed, onMounted } from 'vue'
 import FoodCard from '../../components/food-card/food-card.vue'
 import { FOODS } from '../../common/foods.js'
+import { openInMap } from '../../utils/nav.js'
 
 const statusBarHeight = ref(20)
 const center = ref({ latitude: 30.72, longitude: 103.96 })
@@ -96,7 +97,7 @@ function onMarkerTap(e) {
 function openNav() {
 	const first = nearest.value[0]
 	if (!first) return
-	uni.openLocation({
+	openInMap({
 		latitude: first.location.latitude,
 		longitude: first.location.longitude,
 		name: first.name,

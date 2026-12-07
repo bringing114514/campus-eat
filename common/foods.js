@@ -27,7 +27,56 @@ export const MEALS = {
 
 const CAMPUS = { lat: 30.72, lng: 103.96 }
 
+/**
+ * 店铺 ID → 菜品图片槽位
+ * 按「这一家实际卖什么」精确指定，不再按分类轮换
+ * （按分类轮换会出现麻辣烫配饺子图这种错配）
+ */
+export const DISH_MAP = {
+	f001: 'chaocai',
+	f002: 'baozi',
+	f003: 'shaguo',
+	f004: 'lurou',
+	f005: 'huoguo',
+	f006: 'baozi',
+	f007: 'chaoshou',
+	f008: 'guokui',
+	f009: 'ranmian',
+	f010: 'feichangfen',
+	f011: 'kaolengmian',
+	f012: 'jidanbing',
+	f013: 'luosifen',
+	f014: 'xiangguo',
+	f015: 'boboji',
+	f016: 'chaofan',
+	f017: 'chaomifen',
+	f018: 'lurou',
+	f019: 'shaxian',
+	f020: 'lamian',
+	f021: 'ningmengcha',
+	f022: 'naicha',
+	f023: 'shuiguolao',
+	f024: 'douhua',
+	f025: 'bingfen',
+	f026: 'suannai',
+	f027: 'shaokao',
+	f028: 'boboji',
+	f029: 'guandongzhu',
+	f030: 'zhaji',
+	f031: 'chaocai',
+	f032: 'chaoshou',
+	f033: 'shaokao',
+	f034: 'banshi',
+	f035: 'lamian',
+	f036: 'malatang',
+	f037: 'chaofan',
+	f038: 'suancaiyu',
+	f039: 'shala',
+	f040: 'shuijiao'
+}
+
 function f(id, name, cat, place, price, rating, dist, tags, meals, hours, cover, emoji, intro, dLat, dLng, hot = 0) {
+	const slot = DISH_MAP[id]
 	return {
 		_id: id,
 		name,
@@ -41,6 +90,7 @@ function f(id, name, cat, place, price, rating, dist, tags, meals, hours, cover,
 		hours,
 		cover,
 		emoji,
+		img: slot ? `/static/dishes/${slot}.jpg` : '',
 		intro,
 		hot,
 		location: { latitude: CAMPUS.lat + dLat, longitude: CAMPUS.lng + dLng },

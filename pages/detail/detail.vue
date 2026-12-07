@@ -29,24 +29,7 @@
 			</view>
 
 			<!-- 两列信息网格 -->
-			<view class="grid">
-				<view class="grid-item">
-					<text class="grid-k">位置</text>
-					<text class="grid-v">{{ food.place }}</text>
-				</view>
-				<view class="grid-item">
-					<text class="grid-k">距离</text>
-					<text class="grid-v">{{ distanceText }}</text>
-				</view>
-				<view class="grid-item">
-					<text class="grid-k">步行</text>
-					<text class="grid-v">{{ walkText }}</text>
-				</view>
-				<view class="grid-item">
-					<text class="grid-k">营业</text>
-					<text class="grid-v">{{ food.hours }}</text>
-				</view>
-			</view>
+			<info-grid :items="infoItems" />
 
 			<view class="tags">
 				<text v-for="t in food.tags" :key="t" class="tag">{{ t }}</text>
@@ -95,12 +78,14 @@ import { ref, computed } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import RateStar from '../../components/rate-star/rate-star.vue'
 import EmptyState from '../../components/empty-state/empty-state.vue'
+import InfoGrid from '../../components/info-grid/info-grid.vue'
 import { MEALS } from '../../common/foods.js'
 import { formatDistance, walkTime } from '../../utils/format.js'
 import { foodCover } from '../../utils/cover.js'
 import { getCrowd } from '../../utils/crowd.js'
 import { useAuth } from '../../composables/useAuth.js'
 import { useFoodDetail } from '../../composables/useFoodDetail.js'
+import { openInMap } from '../../utils/nav.js'
 
 const { food, load } = useFoodDetail()
 const faved = ref(false)
@@ -113,6 +98,16 @@ const crowd = computed(() => getCrowd(food.value))
 const mealText = computed(() =>
 	food.value ? food.value.meals.map((m) => MEALS[m].label).join(' / ') : ''
 )
+
+const infoItems = computed(() => {
+	if (!food.value) return []
+	return [
+		{ k: '位置', v: food.value.place },
+		{ k: '距离', v: distanceText.value },
+		{ k: '步行', v: walkText.value },
+		{ k: '营业', v: food.value.hours }
+	]
+})
 
 const reviews = [
 	{ user: '匿名同学', star: 5, text: '分量足，味道稳定，比外卖强。' },
@@ -166,7 +161,7 @@ function onShare() {
 }
 
 function navigate() {
-	uni.openLocation({
+	openInMap({
 		latitude: food.value.location.latitude,
 		longitude: food.value.location.longitude,
 		name: food.value.name,

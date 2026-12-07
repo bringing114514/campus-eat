@@ -5,20 +5,8 @@
 			<text class="sub">按口味挑一家，40 家都在里面</text>
 		</view>
 
-		<!-- 文字标签栏：选中态用字重 + 下划线，不用整块底色 -->
-		<scroll-view class="tabs" scroll-x :scroll-into-view="scrollInto" scroll-with-animation enable-flex>
-			<view
-				v-for="c in CATEGORIES"
-				:id="'tab-' + c.key"
-				:key="c.key"
-				class="tab"
-				:class="{ 'tab--on': active === c.key }"
-				@tap="active = c.key"
-			>
-				<text class="tab-text">{{ c.name }}</text>
-				<view class="tab-bar"></view>
-			</view>
-		</scroll-view>
+		<!-- 文字标签栏：选中态用字重 + 下划线 -->
+		<category-tabs :items="CATEGORIES" v-model="active" />
 
 		<view class="list-head">
 			<text class="u-title">{{ currentName }}</text>
@@ -40,11 +28,11 @@
 import { ref, computed, onMounted } from 'vue'
 import FoodCard from '../../components/food-card/food-card.vue'
 import EmptyState from '../../components/empty-state/empty-state.vue'
+import CategoryTabs from '../../components/category-tabs/category-tabs.vue'
 import { CATEGORIES } from '../../common/foods.js'
 import { useFoodList } from '../../composables/useFoods.js'
 
 const active = ref('all')
-const scrollInto = ref('tab-all')
 
 const { list: allFoods, loadAll } = useFoodList()
 

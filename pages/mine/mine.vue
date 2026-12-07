@@ -1,4 +1,4 @@
-﻿<template>
+<template>
 	<view class="u-page">
 		<!-- 未登录 -->
 		<view v-if="!isLogin" class="guest u-card">
@@ -11,20 +11,7 @@
 
 		<!-- 已登录 -->
 		<view v-else class="profile">
-			<view class="profile-card">
-				<view class="avatar" @tap="changeAvatar">
-					<image v-if="user.avatar" class="avatar-img" :src="user.avatar" mode="aspectFill" />
-					<text v-else class="avatar-text">{{ user.nickname.slice(0, 1) }}</text>
-					<view class="avatar-edit">换</view>
-				</view>
-				<view class="profile-info">
-					<view class="nick-row">
-						<text class="nick">{{ user.nickname }}</text>
-						<text class="edit" @tap="editNickname">改</text>
-					</view>
-					<text class="phone">{{ maskPhone(user.phone) }}</text>
-				</view>
-			</view>
+			<profile-card :user="user" @avatar="changeAvatar" @edit-nickname="editNickname" />
 
 			<view class="stats">
 				<view class="stat">
@@ -90,6 +77,7 @@
 import { computed, ref } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import EmptyState from '../../components/empty-state/empty-state.vue'
+import ProfileCard from '../../components/profile-card/profile-card.vue'
 import { getFoodById } from '../../common/foods.js'
 import { useAuth } from '../../composables/useAuth.js'
 
