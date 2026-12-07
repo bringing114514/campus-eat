@@ -33,46 +33,61 @@ const CAMPUS = { lat: 30.72, lng: 103.96 }
  * （按分类轮换会出现麻辣烫配饺子图这种错配）
  */
 export const DISH_MAP = {
+	// 食堂（6 家）：炒菜 / 包子 / 砂锅 / 卤肉饭 / 红汤锅 / 煎饼
 	f001: 'chaocai',
 	f002: 'baozi',
 	f003: 'shaguo',
 	f004: 'lurou',
-	f005: 'huoguo',
-	f006: 'baozi',
+	f005: 'malatang',
+	f006: 'jidanbing',
+
+	// 面食（8 家）：抄手 / 拌面 / 汤面 / 馄饨汤 / 米粉汤 / 水饺，同类轮换
 	f007: 'chaoshou',
-	f008: 'guokui',
 	f009: 'ranmian',
-	f010: 'feichangfen',
+	f020: 'lamian',
+	f032: 'shaxian',
+	f035: 'luosifen',
+	f040: 'shuijiao',
+
+	// 小吃（7 家）：锅盔 / 烤冷面 / 灌饼 / 汤粉 / 烤串 / 砂锅煮物 / 麻辣烫
+	f008: 'guokui',
 	f011: 'kaolengmian',
 	f012: 'jidanbing',
-	f013: 'luosifen',
-	f014: 'xiangguo',
+	f013: 'feichangfen',
 	f015: 'boboji',
+	f029: 'guandongzhu',
+	f036: 'malatang',
+
+	// 川菜（4 家）：米粉 / 香锅 / 炒菜 / 酸菜鱼
+	f010: 'feichangfen',
+	f014: 'xiangguo',
+	f031: 'chaocai',
+	f038: 'suancaiyu',
+
+	// 快餐（7 家）：炒饭 / 炒粉 / 卤肉饭 / 馄饨汤 / 石锅拌饭 / 砂锅 / 沙拉
 	f016: 'chaofan',
 	f017: 'chaomifen',
 	f018: 'lurou',
 	f019: 'shaxian',
-	f020: 'lamian',
-	f021: 'ningmengcha',
-	f022: 'naicha',
-	f023: 'shuiguolao',
-	f024: 'douhua',
-	f025: 'bingfen',
-	f026: 'suannai',
+	f034: 'banshi',
+	f037: 'shaguo',
+	f039: 'shala',
+
+	// 烧烤（4 家）：烤串 / 烤串 / 烤鸡，只有三张能用的烤物图
 	f027: 'shaokao',
 	f028: 'boboji',
-	f029: 'guandongzhu',
 	f030: 'zhaji',
-	f031: 'chaocai',
-	f032: 'chaoshou',
 	f033: 'shaokao',
-	f034: 'banshi',
-	f035: 'lamian',
-	f036: 'malatang',
-	f037: 'chaofan',
-	f038: 'suancaiyu',
-	f039: 'shala',
-	f040: 'shuijiao'
+
+	// 饮品（3 家）：冰茶 / 珍珠奶茶 / 奶饮
+	f021: 'ningmengcha',
+	f022: 'naicha',
+	f026: 'suannai',
+
+	// 甜点（3 家）：水果甜品 / 白糊甜品 / 冰品
+	f023: 'shuiguolao',
+	f024: 'douhua',
+	f025: 'bingfen'
 }
 
 /**
