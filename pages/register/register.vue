@@ -1,4 +1,4 @@
-<template>
+﻿<template>
 	<view class="u-page">
 		<view class="head">
 			<text class="u-title-xl">建个账号</text>
@@ -169,7 +169,7 @@ function goLogin() {
 .label {
 	display: block;
 	font-size: 24rpx;
-	color: #8c8177;
+	color: #a8a29e;
 	margin-bottom: 12rpx;
 }
 .ph {
@@ -198,8 +198,8 @@ function goLogin() {
 	margin-right: 14rpx;
 }
 .checkbox--on {
-	background: #ff6b35;
-	border-color: #ff6b35;
+	background: #e8552d;
+	border-color: #e8552d;
 }
 .checkbox-tick {
 	color: #fff;
@@ -208,7 +208,7 @@ function goLogin() {
 }
 .agree-text {
 	font-size: 23rpx;
-	color: #8c8177;
+	color: #a8a29e;
 }
 .submit {
 	width: 100%;
@@ -221,11 +221,11 @@ function goLogin() {
 }
 .foot-text {
 	font-size: 24rpx;
-	color: #8c8177;
+	color: #a8a29e;
 }
 .foot-link {
 	font-size: 24rpx;
-	color: #ff6b35;
+	color: #e8552d;
 	font-weight: 600;
 	margin-left: 6rpx;
 }

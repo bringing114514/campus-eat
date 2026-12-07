@@ -1,43 +1,56 @@
 <template>
 	<view v-if="food" class="detail">
-		<view class="hero" :style="{ background: food.cover }">
-			<text class="hero-emoji">{{ food.emoji }}</text>
+		<!-- 头图：全宽实拍，标题压在图上的暗角里 -->
+		<view class="hero">
+			<image class="hero-img" :src="cover" mode="aspectFill" />
+			<view class="hero-mask"></view>
+			<view class="hero-text">
+				<text class="hero-name">{{ food.name }}</text>
+				<view class="hero-row">
+					<text class="hero-price">¥{{ food.price }}</text>
+					<text class="hero-sep">·</text>
+					<text class="hero-meta">人均 · {{ food.place }}</text>
+				</view>
+			</view>
 		</view>
 
 		<view class="body">
-			<view class="line-1">
-				<text class="name">{{ food.name }}</text>
-				<text class="price">¥{{ food.price }}</text>
+			<!-- 评分 + 拥堵 -->
+			<view class="score-row">
+				<view class="score-left">
+					<rate-star :value="food.rating" :size="26" readonly />
+					<text class="score-num">{{ Number(food.rating || 0).toFixed(1) }}</text>
+					<text class="score-count">{{ food.reviewCount }} 条评价</text>
+				</view>
+				<view class="crowd-chip">
+					<view class="u-dot" :style="{ background: crowd.color }"></view>
+					<text class="crowd-text">{{ crowd.text }}</text>
+				</view>
 			</view>
 
-			<view class="line-2">
-				<rate-star :value="food.rating" :size="26" readonly />
-				<text class="rating">{{ food.rating.toFixed(1) }}</text>
-				<text class="sep">·</text>
-				<text class="meta">{{ food.reviewCount }} 条评价</text>
-			</view>
-
-			<view class="info">
-				<view class="info-row">
-					<text class="info-k">位置</text>
-					<text class="info-v">{{ food.place }}</text>
+			<!-- 两列信息网格 -->
+			<view class="grid">
+				<view class="grid-item">
+					<text class="grid-k">位置</text>
+					<text class="grid-v">{{ food.place }}</text>
 				</view>
-				<view class="info-row">
-					<text class="info-k">距离</text>
-					<text class="info-v">{{ distanceText }} · {{ walkText }}</text>
+				<view class="grid-item">
+					<text class="grid-k">距离</text>
+					<text class="grid-v">{{ distanceText }}</text>
 				</view>
-				<view class="info-row">
-					<text class="info-k">营业</text>
-					<text class="info-v">{{ food.hours }}</text>
+				<view class="grid-item">
+					<text class="grid-k">步行</text>
+					<text class="grid-v">{{ walkText }}</text>
 				</view>
-				<view class="info-row">
-					<text class="info-k">适合</text>
-					<text class="info-v">{{ mealText }}</text>
+				<view class="grid-item">
+					<text class="grid-k">营业</text>
+					<text class="grid-v">{{ food.hours }}</text>
 				</view>
 			</view>
 
 			<view class="tags">
 				<text v-for="t in food.tags" :key="t" class="tag">{{ t }}</text>
+				<text class="tag tag--plain">适合 {{ mealText }}</text>
 			</view>
 
 			<view class="intro-box">
@@ -82,8 +95,10 @@ import { ref, computed } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import RateStar from '../../components/rate-star/rate-star.vue'
 import EmptyState from '../../components/empty-state/empty-state.vue'
-import { getFoodById, MEALS } from '../../common/foods.js'
+import { MEALS } from '../../common/foods.js'
 import { formatDistance, walkTime } from '../../utils/format.js'
+import { foodCover } from '../../utils/cover.js'
+import { getCrowd } from '../../utils/crowd.js'
 import { useAuth } from '../../composables/useAuth.js'
 import { useFoodDetail } from '../../composables/useFoodDetail.js'
 
@@ -91,8 +106,10 @@ const { food, load } = useFoodDetail()
 const faved = ref(false)
 const { toggleFav, isFav, isLogin } = useAuth()
 
+const cover = computed(() => foodCover(food.value))
 const distanceText = computed(() => (food.value ? formatDistance(food.value.distance) : ''))
 const walkText = computed(() => (food.value ? walkTime(food.value.distance) : ''))
+const crowd = computed(() => getCrowd(food.value))
 const mealText = computed(() =>
 	food.value ? food.value.meals.map((m) => MEALS[m].label).join(' / ') : ''
 )
@@ -161,88 +178,137 @@ function navigate() {
 <style scoped>
 .detail {
 	min-height: 100vh;
-	padding-bottom: 160rpx;
+	padding-bottom: 170rpx;
+	background: #f7f6f3;
 }
+
+/* ---------- 头图 ---------- */
 .hero {
-	height: 380rpx;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-}
-.hero-emoji {
-	font-size: 180rpx;
-	line-height: 1;
-	filter: drop-shadow(0 10rpx 20rpx rgba(0, 0, 0, 0.18));
-}
-.body {
-	margin-top: -40rpx;
-	background: #fff8f3;
-	border-radius: 40rpx 40rpx 0 0;
-	padding: 36rpx 32rpx 0;
 	position: relative;
+	width: 100%;
+	height: 520rpx;
+	background: #efeae4;
 }
-.line-1 {
+.hero-img {
+	width: 100%;
+	height: 520rpx;
+	display: block;
+}
+.hero-mask {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 300rpx;
+	background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.18) 45%, rgba(0, 0, 0, 0.76) 100%);
+}
+.hero-text {
+	position: absolute;
+	left: 36rpx;
+	right: 36rpx;
+	bottom: 44rpx;
+}
+.hero-name {
+	display: block;
+	font-size: 48rpx;
+	font-weight: 700;
+	color: #fff;
+	letter-spacing: -1rpx;
+	text-shadow: 0 3rpx 12rpx rgba(0, 0, 0, 0.4);
+}
+.hero-row {
 	display: flex;
 	align-items: baseline;
-	justify-content: space-between;
-}
-.name {
-	font-size: 44rpx;
-	font-weight: 700;
-	letter-spacing: -1rpx;
-	flex: 1;
-	margin-right: 16rpx;
-}
-.price {
-	font-size: 36rpx;
-	font-weight: 700;
-	color: #ff6b35;
-}
-.line-2 {
-	display: flex;
-	align-items: center;
 	margin-top: 12rpx;
 }
-.rating {
-	margin-left: 10rpx;
-	font-size: 24rpx;
-	font-weight: 600;
-	color: #ffa726;
+.hero-price {
+	font-size: 38rpx;
+	font-weight: 700;
+	color: #fff;
+	text-shadow: 0 3rpx 12rpx rgba(0, 0, 0, 0.4);
 }
-.sep {
+.hero-sep {
 	margin: 0 12rpx;
-	color: #d6ccc3;
+	color: rgba(255, 255, 255, 0.55);
+	font-size: 22rpx;
 }
-.meta {
+.hero-meta {
 	font-size: 24rpx;
-	color: #6b6259;
+	color: rgba(255, 255, 255, 0.88);
+	text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.35);
 }
-.info {
-	margin-top: 28rpx;
-	background: #fff;
-	border-radius: 24rpx;
-	padding: 8rpx 28rpx;
-	box-shadow: 0 6rpx 18rpx rgba(80, 40, 15, 0.05);
+
+/* ---------- 内容 ---------- */
+.body {
+	background: #f7f6f3;
+	border-radius: 36rpx 36rpx 0 0;
+	margin-top: -36rpx;
+	position: relative;
+	padding: 36rpx 32rpx 0;
 }
-.info-row {
+
+.score-row {
 	display: flex;
 	align-items: center;
-	padding: 20rpx 0;
-	border-bottom: 1rpx solid #f4ece5;
+	justify-content: space-between;
+	background: #fff;
+	border-radius: 24rpx;
+	padding: 24rpx 28rpx;
+	box-shadow: 0 4rpx 20rpx rgba(28, 25, 23, 0.05);
 }
-.info-row:last-child {
-	border-bottom: none;
+.score-left {
+	display: flex;
+	align-items: center;
 }
-.info-k {
-	width: 100rpx;
-	font-size: 24rpx;
-	color: #a79e95;
+.score-num {
+	font-size: 28rpx;
+	font-weight: 700;
+	color: #b45309;
+	margin-left: 10rpx;
 }
-.info-v {
-	flex: 1;
+.score-count {
+	font-size: 22rpx;
+	color: #a8a29e;
+	margin-left: 14rpx;
+}
+.crowd-chip {
+	display: flex;
+	align-items: center;
+	background: #faf7f3;
+	border-radius: 20rpx;
+	padding: 8rpx 18rpx;
+}
+.crowd-text {
+	font-size: 21rpx;
+	color: #78716c;
+}
+
+.grid {
+	display: flex;
+	flex-wrap: wrap;
+	margin-top: 20rpx;
+	background: #fff;
+	border-radius: 24rpx;
+	padding: 8rpx 0;
+	box-shadow: 0 4rpx 20rpx rgba(28, 25, 23, 0.05);
+}
+.grid-item {
+	width: 50%;
+	padding: 20rpx 28rpx;
+}
+.grid-k {
+	display: block;
+	font-size: 21rpx;
+	color: #a8a29e;
+}
+.grid-v {
+	display: block;
+	margin-top: 6rpx;
 	font-size: 26rpx;
-	color: #211b16;
+	color: #1c1917;
+	font-weight: 500;
 }
+
 .tags {
 	display: flex;
 	flex-wrap: wrap;
@@ -253,39 +319,45 @@ function navigate() {
 	line-height: 44rpx;
 	padding: 0 20rpx;
 	border-radius: 22rpx;
-	background: #fff2ea;
-	color: #e2611f;
-	font-size: 22rpx;
+	background: #fdebe3;
+	color: #c2410c;
+	font-size: 21rpx;
 	margin: 0 12rpx 12rpx 0;
 }
+.tag--plain {
+	background: #faf7f3;
+	color: #78716c;
+}
+
 .intro-box {
-	margin-top: 20rpx;
-	background: linear-gradient(135deg, #fff4ec, #ffe9dd);
+	margin-top: 12rpx;
+	background: #fff;
 	border-radius: 24rpx;
-	padding: 24rpx 28rpx;
+	padding: 26rpx 28rpx;
+	box-shadow: 0 4rpx 20rpx rgba(28, 25, 23, 0.05);
 }
 .intro-label {
 	display: block;
 	font-size: 20rpx;
-	color: #c2734a;
-	font-weight: 600;
+	color: #a8a29e;
 }
 .intro {
 	display: block;
 	margin-top: 10rpx;
-	font-size: 26rpx;
-	color: #6b4a34;
+	font-size: 27rpx;
+	color: #1c1917;
 	line-height: 1.7;
 }
+
 .reviews {
 	margin-top: 44rpx;
 }
 .review {
-	margin-top: 24rpx;
+	margin-top: 20rpx;
 	background: #fff;
 	border-radius: 24rpx;
 	padding: 24rpx 28rpx;
-	box-shadow: 0 6rpx 18rpx rgba(80, 40, 15, 0.05);
+	box-shadow: 0 4rpx 20rpx rgba(28, 25, 23, 0.05);
 }
 .review-head {
 	display: flex;
@@ -293,25 +365,27 @@ function navigate() {
 	justify-content: space-between;
 }
 .review-user {
-	font-size: 24rpx;
-	color: #6b6259;
+	font-size: 23rpx;
+	color: #78716c;
 	font-weight: 600;
 }
 .review-text {
 	display: block;
 	margin-top: 10rpx;
 	font-size: 26rpx;
-	color: #211b16;
-	line-height: 1.6;
+	color: #1c1917;
+	line-height: 1.65;
 }
+
+/* ---------- 底部栏 ---------- */
 .bar {
 	position: fixed;
 	left: 0;
 	right: 0;
 	bottom: 0;
-	height: 128rpx;
-	background: rgba(255, 255, 255, 0.96);
-	border-top: 1rpx solid #f2e8e0;
+	height: 132rpx;
+	background: rgba(255, 255, 255, 0.97);
+	border-top: 1rpx solid #efeae4;
 	display: flex;
 	align-items: center;
 	padding: 0 32rpx calc(env(safe-area-inset-bottom) / 2);
@@ -323,16 +397,17 @@ function navigate() {
 	align-items: center;
 }
 .bar-emoji {
-	font-size: 34rpx;
+	font-size: 32rpx;
 	line-height: 1;
 }
 .bar-text {
 	margin-top: 6rpx;
 	font-size: 18rpx;
-	color: #8c8177;
+	color: #a8a29e;
 }
 .bar-main {
 	flex: 1;
 	margin-left: 16rpx;
+	height: 88rpx;
 }
 </style>

@@ -1,4 +1,4 @@
-{
+﻿{
 	"pages": [
 		{
 			"path": "pages/index/index",
@@ -47,8 +47,8 @@
 		}
 	],
 	"tabBar": {
-		"color": "#A79E95",
-		"selectedColor": "#FF6B35",
+		"color": "#a8a29e",
+		"selectedColor": "#e8552d",
 		"backgroundColor": "#FFFFFF",
 		"borderStyle": "white",
 		"list": [
@@ -81,8 +81,8 @@
 	"globalStyle": {
 		"navigationBarTextStyle": "black",
 		"navigationBarTitleText": "今天吃啥",
-		"navigationBarBackgroundColor": "#FFF8F3",
-		"backgroundColor": "#FFF8F3"
+		"navigationBarBackgroundColor": "#f7f6f3",
+		"backgroundColor": "#f7f6f3"
 	},
 	"uniIdRouter": {}
 }

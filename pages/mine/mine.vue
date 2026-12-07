@@ -1,4 +1,4 @@
-<template>
+﻿<template>
 	<view class="u-page">
 		<!-- 未登录 -->
 		<view v-if="!isLogin" class="guest u-card">
@@ -226,7 +226,7 @@ function onLogout() {
 .guest-desc {
 	margin-top: 12rpx;
 	font-size: 24rpx;
-	color: #8c8177;
+	color: #a8a29e;
 	text-align: center;
 	line-height: 1.6;
 }
@@ -237,7 +237,7 @@ function onLogout() {
 .guest-link {
 	margin-top: 24rpx;
 	font-size: 24rpx;
-	color: #ff6b35;
+	color: #e8552d;
 }
 
 .profile {
@@ -255,7 +255,7 @@ function onLogout() {
 	width: 128rpx;
 	height: 128rpx;
 	border-radius: 64rpx;
-	background: linear-gradient(135deg, #ffb08a, #ff6b35);
+	background: linear-gradient(135deg, #ffb08a, #e8552d);
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -298,7 +298,7 @@ function onLogout() {
 .edit {
 	margin-left: 16rpx;
 	font-size: 20rpx;
-	color: #ff6b35;
+	color: #e8552d;
 	border: 1rpx solid #ffd0ba;
 	border-radius: 14rpx;
 	padding: 2rpx 12rpx;
@@ -307,7 +307,7 @@ function onLogout() {
 	display: block;
 	margin-top: 8rpx;
 	font-size: 24rpx;
-	color: #a79e95;
+	color: #a8a29e;
 }
 
 .stats {
@@ -331,12 +331,12 @@ function onLogout() {
 .stat-num {
 	font-size: 40rpx;
 	font-weight: 700;
-	color: #211b16;
+	color: #1c1917;
 }
 .stat-label {
 	margin-top: 4rpx;
 	font-size: 22rpx;
-	color: #a79e95;
+	color: #a8a29e;
 }
 
 .section-head {
@@ -385,7 +385,7 @@ function onLogout() {
 	display: block;
 	margin-top: 6rpx;
 	font-size: 22rpx;
-	color: #a79e95;
+	color: #a8a29e;
 }
 .fav-del {
 	font-size: 22rpx;
@@ -412,7 +412,7 @@ function onLogout() {
 }
 .tool-label {
 	font-size: 28rpx;
-	color: #211b16;
+	color: #1c1917;
 }
 .tool-row--danger .tool-label {
 	color: #d94f4f;

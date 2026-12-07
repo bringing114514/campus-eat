@@ -66,7 +66,7 @@ export function useContext(options = {}) {
 		const rainy = weather.value.rainy
 		const map = {
 			breakfast: rainy ? '下雨天，找家近的热乎早饭' : '趁早八前的空档，吃点热的',
-			lunch: rainy ? '下雨就别跑远了，找个近的' : '食堂现在人还不多',
+			lunch: rainy ? '下雨就别跑远了，找个近的' : '正赶上饭点，挑个不用排队的',
 			dinner: rainy ? '雨天路上滑，近的先看' : '今天想吃点什么',
 			night: rainy ? '雨夜来点热汤面' : '夜宵时间，宿舍局走起'
 		}

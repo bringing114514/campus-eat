@@ -1,4 +1,4 @@
-<template>
+﻿<template>
 	<view class="empty">
 		<text class="empty-emoji">{{ emoji }}</text>
 		<text class="empty-title">{{ title }}</text>
@@ -37,13 +37,13 @@ function onAction() {
 .empty-title {
 	margin-top: 24rpx;
 	font-size: 28rpx;
-	color: #6b6259;
+	color: #78716c;
 	font-weight: 600;
 }
 .empty-desc {
 	margin-top: 10rpx;
 	font-size: 24rpx;
-	color: #a79e95;
+	color: #a8a29e;
 	text-align: center;
 	line-height: 1.6;
 }
@@ -53,8 +53,8 @@ function onAction() {
 	line-height: 72rpx;
 	padding: 0 40rpx;
 	border-radius: 36rpx;
-	background: #ffede4;
-	color: #ff6b35;
+	background: #fdebe3;
+	color: #e8552d;
 	font-size: 26rpx;
 	font-weight: 600;
 }

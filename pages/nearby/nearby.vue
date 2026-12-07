@@ -1,4 +1,4 @@
-<template>
+﻿<template>
 	<view class="page">
 		<view :style="{ height: statusBarHeight + 'px' }"></view>
 		<view class="head">
@@ -138,7 +138,7 @@ onMounted(() => {
 	display: block;
 	margin-top: 6rpx;
 	font-size: 24rpx;
-	color: #8c8177;
+	color: #a8a29e;
 }
 .map-box {
 	height: 420rpx;
@@ -174,7 +174,7 @@ onMounted(() => {
 .tool-text {
 	margin-top: 8rpx;
 	font-size: 20rpx;
-	color: #6b6259;
+	color: #78716c;
 }
 .list-head {
 	display: flex;

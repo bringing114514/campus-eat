@@ -1,4 +1,4 @@
-<template>
+﻿<template>
 	<view class="rate">
 		<text
 			v-for="i in 5"
@@ -47,11 +47,11 @@ function onTap(index) {
 	margin-right: 2rpx;
 }
 .star--on {
-	color: #ffa726;
+	color: #b45309;
 }
 .rate-text {
 	margin-left: 8rpx;
-	color: #ffa726;
+	color: #b45309;
 	font-weight: 600;
 }
 </style>

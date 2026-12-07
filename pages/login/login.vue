@@ -1,4 +1,4 @@
-<template>
+﻿<template>
 	<view class="u-page">
 		<view class="head">
 			<text class="u-title-xl">欢迎回来</text>
@@ -117,7 +117,7 @@ function goRegister() {
 .label {
 	display: block;
 	font-size: 24rpx;
-	color: #8c8177;
+	color: #a8a29e;
 	margin-bottom: 12rpx;
 }
 .ph {
@@ -135,7 +135,7 @@ function goRegister() {
 	right: 24rpx;
 	top: 62rpx;
 	font-size: 22rpx;
-	color: #ff6b35;
+	color: #e8552d;
 }
 .submit {
 	width: 100%;
@@ -149,11 +149,11 @@ function goRegister() {
 }
 .foot-text {
 	font-size: 24rpx;
-	color: #8c8177;
+	color: #a8a29e;
 }
 .foot-link {
 	font-size: 24rpx;
-	color: #ff6b35;
+	color: #e8552d;
 	font-weight: 600;
 	margin-left: 6rpx;
 }

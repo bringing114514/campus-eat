@@ -2,13 +2,13 @@
 	<view class="page">
 		<view :style="{ height: statusBarHeight + 'px' }"></view>
 
-		<!-- 顶部：品牌 -->
+		<!-- 品牌 -->
 		<view class="header">
 			<text class="brand">今天吃啥</text>
 			<text class="brand-sub">成都学院 · 周边 {{ total }} 家</text>
 		</view>
 
-		<!-- 场景行：时间 · 时段 + 天气 -->
+		<!-- 时间 · 时段 + 天气 -->
 		<view class="context-row">
 			<view class="context" @tap="choosePeriod">
 				<text class="context-clock">{{ clock }}</text>
@@ -28,20 +28,27 @@
 
 		<!-- 摇一摇 -->
 		<view class="shake-zone">
-			<view class="shake-btn" :class="{ 'shake-btn--on': shaking }" @tap="handleShake">
-				<text class="shake-emoji">🍽️</text>
+			<view class="shake-btn" :class="{ 'shake-btn--rolling': rolling }" @tap="handleShake">
+				<text class="shake-emoji">🎲</text>
 			</view>
-			<text class="shake-title">摇一摇</text>
-			<text class="shake-hint">{{ supported ? '摇手机，让运气替你决定' : '当前端不支持摇一摇，点上面也行' }}</text>
+
+			<block v-if="rolling">
+				<text class="roll-text">{{ rollText }}</text>
+				<text class="shake-hint">正在替你翻菜单…</text>
+			</block>
+			<block v-else>
+				<text class="shake-title">摇一摇</text>
+				<text class="shake-hint">{{ supported ? '摇手机，或者点上面也行' : '当前端不支持摇一摇，点上面也行' }}</text>
+			</block>
 		</view>
 
 		<!-- 摇到的结果 -->
-		<view v-if="result" class="result">
+		<view v-if="result && !rolling" class="result">
 			<view class="result-head">
 				<text class="result-label">就它了</text>
 				<text class="result-close" @tap="result = null">收起</text>
 			</view>
-			<food-card :item="result" size="large" show-meal @tap="goDetail(result)" />
+			<food-card :item="result" @tap="goDetail(result)" />
 			<view class="result-actions">
 				<view class="u-btn u-btn--ghost result-btn" @tap="handleShake">再摇一次</view>
 				<view class="u-btn u-btn--primary result-btn" @tap="goDetail(result)">看看这家</view>
@@ -68,25 +75,26 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import FoodCard from '../../components/food-card/food-card.vue'
 import EmptyState from '../../components/empty-state/empty-state.vue'
 import { useContext } from '../../composables/useContext.js'
 import { useShake } from '../../composables/useShake.js'
+import { useFoodList } from '../../composables/useFoods.js'
 import { MEALS } from '../../common/foods.js'
 import { pickRandom } from '../../utils/format.js'
-import { useFoodList } from '../../composables/useFoods.js'
 
 const statusBarHeight = ref(20)
 const result = ref(null)
 const manualPeriod = ref('')
-
-const { list: allFoods, source: dataSource, loadAll } = useFoodList()
-const total = computed(() => allFoods.value.length)
+const rolling = ref(false)
+const rollText = ref('')
 
 const { clock, period, periodLabel, periodHint, weather, loadWeather } = useContext()
+const { list: allFoods, loadAll } = useFoodList()
 
+const total = computed(() => allFoods.value.length)
 const effectivePeriod = computed(() => manualPeriod.value || period.value)
 
 /** 当前时段的候选池：按距离从近到远 */
@@ -101,14 +109,39 @@ const recommendList = computed(() =>
 	[...periodPool.value].sort((a, b) => b.hot - a.hot || b.rating - a.rating).slice(0, 4)
 )
 
-const { supported, shaking } = useShake(() => {
-	triggerShake()
-})
+const { supported, shaking } = useShake(() => triggerShake())
 
+let rollTimer = null
+
+/**
+ * 摇一摇：800ms 老虎机式滚动后定格
+ * 用 75ms 间隔共 10 次文本切换（不是逐帧 setData，小程序扛得住）
+ */
 function triggerShake() {
+	if (rolling.value) return
+	const pool = periodPool.value
+	if (!pool.length) {
+		uni.showToast({ title: '这个时段没有候选', icon: 'none' })
+		return
+	}
+	const final = pickRandom(pool, result.value && result.value._id)
+	rolling.value = true
+	result.value = null
 	uni.vibrateShort({ type: 'medium' })
-	result.value = pickRandom(periodPool.value, result.value && result.value._id)
-	uni.showToast({ title: '摇到一家！', icon: 'none', duration: 900 })
+
+	let n = 0
+	rollTimer = setInterval(() => {
+		rollText.value = pool[Math.floor(Math.random() * pool.length)].name
+		n++
+		if (n >= 10) {
+			clearInterval(rollTimer)
+			rollTimer = null
+			rolling.value = false
+			rollText.value = ''
+			result.value = final
+			uni.vibrateShort({ type: 'light' })
+		}
+	}, 75)
 }
 
 function handleShake() {
@@ -137,13 +170,16 @@ function goCategory() {
 
 onMounted(() => {
 	try {
-		const info = uni.getSystemInfoSync()
-		statusBarHeight.value = info.statusBarHeight || 20
+		statusBarHeight.value = uni.getSystemInfoSync().statusBarHeight || 20
 	} catch (e) {
 		statusBarHeight.value = 20
 	}
 	loadWeather()
 	loadAll()
+})
+
+onUnmounted(() => {
+	if (rollTimer) clearInterval(rollTimer)
 })
 
 onShow(() => {
@@ -154,62 +190,35 @@ onShow(() => {
 <style scoped>
 .page {
 	min-height: 100vh;
-	padding: 0 32rpx 60rpx;
-	background: linear-gradient(180deg, #fff3e9 0%, #fff8f3 320rpx);
+	padding: 0 32rpx 64rpx;
+	background: #f7f6f3;
 }
 
 /* ---------- 头部 ---------- */
 .header {
-	padding-top: 76rpx;
+	padding-top: 72rpx;
 }
 .brand {
 	display: block;
-	font-size: 52rpx;
+	font-size: 56rpx;
 	font-weight: 700;
-	letter-spacing: -1.5rpx;
-	color: #211b16;
+	letter-spacing: -2rpx;
+	color: #1c1917;
 }
 .brand-sub {
 	display: block;
-	margin-top: 8rpx;
+	margin-top: 10rpx;
 	font-size: 24rpx;
-	color: #8c8177;
+	color: #a8a29e;
 }
+
+/* ---------- 场景 ---------- */
 .context-row {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	margin-top: 40rpx;
 }
-.weather {
-	display: flex;
-	align-items: center;
-	background: rgba(255, 255, 255, 0.78);
-	border-radius: 32rpx;
-	padding: 10rpx 22rpx;
-	box-shadow: 0 6rpx 18rpx rgba(120, 70, 30, 0.06);
-}
-.weather-emoji {
-	font-size: 34rpx;
-	margin-right: 10rpx;
-}
-.weather-meta {
-	display: flex;
-	flex-direction: column;
-}
-.weather-text {
-	font-size: 22rpx;
-	color: #6b6259;
-	line-height: 1.2;
-}
-.weather-temp {
-	font-size: 22rpx;
-	color: #211b16;
-	font-weight: 600;
-	line-height: 1.2;
-}
-
-/* ---------- 场景 ---------- */
 .context {
 	display: flex;
 	align-items: center;
@@ -217,70 +226,128 @@ onShow(() => {
 .context-clock {
 	font-size: 40rpx;
 	font-weight: 700;
-	color: #211b16;
+	color: #1c1917;
 	letter-spacing: -1rpx;
 	font-variant-numeric: tabular-nums;
 }
 .context-sep {
 	margin: 0 12rpx;
-	color: #c9bfb6;
-	font-size: 28rpx;
+	color: #d6cfc8;
+	font-size: 26rpx;
 }
 .context-label {
 	font-size: 28rpx;
 	font-weight: 600;
-	color: #ff6b35;
+	color: #e8552d;
 }
 .context-switch {
 	margin-left: 16rpx;
 	font-size: 20rpx;
-	color: #a79e95;
-	border: 1rpx solid #ecdcd2;
+	color: #a8a29e;
+	border: 1rpx solid #e7e1da;
 	border-radius: 16rpx;
-	padding: 2rpx 12rpx;
+	padding: 3rpx 14rpx;
+}
+.weather {
+	display: flex;
+	align-items: center;
+	background: #fff;
+	border-radius: 30rpx;
+	padding: 10rpx 22rpx;
+	box-shadow: 0 4rpx 16rpx rgba(28, 25, 23, 0.05);
+}
+.weather-emoji {
+	font-size: 32rpx;
+	margin-right: 10rpx;
+}
+.weather-meta {
+	display: flex;
+	flex-direction: column;
+}
+.weather-text {
+	font-size: 21rpx;
+	color: #78716c;
+	line-height: 1.25;
+}
+.weather-temp {
+	font-size: 21rpx;
+	color: #1c1917;
+	font-weight: 600;
+	line-height: 1.25;
 }
 .hint {
 	display: block;
 	margin-top: 10rpx;
 	font-size: 24rpx;
-	color: #8c8177;
+	color: #a8a29e;
 }
 
 /* ---------- 摇一摇 ---------- */
 .shake-zone {
-	margin-top: 44rpx;
+	margin-top: 48rpx;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	min-height: 300rpx;
 }
+
+/* 常态：极缓慢呼吸，暗示可以点 */
+@keyframes breathe {
+	0%,
+	100% {
+		transform: scale(1);
+		box-shadow: 0 18rpx 40rpx rgba(232, 85, 45, 0.22);
+	}
+	50% {
+		transform: scale(1.035);
+		box-shadow: 0 24rpx 52rpx rgba(232, 85, 45, 0.3);
+	}
+}
+/* 滚动中：快速旋转 */
+@keyframes rollspin {
+	from {
+		transform: rotate(0deg) scale(0.96);
+	}
+	to {
+		transform: rotate(360deg) scale(0.96);
+	}
+}
+
 .shake-btn {
-	width: 200rpx;
-	height: 200rpx;
-	border-radius: 100rpx;
+	width: 196rpx;
+	height: 196rpx;
+	border-radius: 98rpx;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background: radial-gradient(circle at 34% 30%, #ffb08a, #ff6b35 62%, #e8491c);
-	box-shadow: 0 20rpx 44rpx rgba(255, 107, 53, 0.34), inset 0 -6rpx 18rpx rgba(0, 0, 0, 0.12);
-	transition: transform 0.18s ease;
+	background: linear-gradient(160deg, #f0733f, #e8552d 60%, #d14420);
+	animation: breathe 3.2s ease-in-out infinite;
 }
-.shake-btn--on {
-	transform: scale(0.92) rotate(-6deg);
+.shake-btn--rolling {
+	animation: rollspin 0.45s linear infinite;
 }
 .shake-emoji {
-	font-size: 84rpx;
+	font-size: 78rpx;
 	line-height: 1;
 }
+
 .shake-title {
-	margin-top: 20rpx;
+	margin-top: 22rpx;
 	font-size: 30rpx;
 	font-weight: 700;
-	color: #211b16;
+	color: #1c1917;
 }
 .shake-hint {
 	margin-top: 6rpx;
 	font-size: 22rpx;
-	color: #a79e95;
+	color: #a8a29e;
+}
+.roll-text {
+	margin-top: 22rpx;
+	font-size: 30rpx;
+	font-weight: 700;
+	color: #e8552d;
+	letter-spacing: -0.4rpx;
 }
 
 /* ---------- 结果 ---------- */
@@ -296,15 +363,15 @@ onShow(() => {
 .result-label {
 	font-size: 26rpx;
 	font-weight: 700;
-	color: #ff6b35;
+	color: #e8552d;
 }
 .result-close {
 	font-size: 22rpx;
-	color: #a79e95;
+	color: #a8a29e;
 }
 .result-actions {
 	display: flex;
-	margin-top: 8rpx;
+	margin-top: 4rpx;
 }
 .result-btn {
 	flex: 1;
@@ -324,6 +391,6 @@ onShow(() => {
 }
 .section-more {
 	font-size: 24rpx;
-	color: #8c8177;
+	color: #a8a29e;
 }
 </style>

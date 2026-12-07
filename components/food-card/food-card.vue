@@ -1,28 +1,37 @@
 <template>
-	<view class="food-card" :class="{ 'food-card--lg': size === 'large' }" @tap="onTap">
-		<view class="cover" :style="{ background: item.cover }">
-			<text class="emoji">{{ item.emoji }}</text>
-			<text v-if="item.hot" class="flag">同学常点</text>
-			<text v-if="showMeal && mealLabel" class="meal">{{ mealLabel }}</text>
+	<view class="card u-tap" @tap="onTap">
+		<!-- 封面：整卡宽度实拍图，店名与价格压在图上 -->
+		<view class="cover">
+			<image class="cover-img" :src="cover" mode="aspectFill" lazy-load />
+			<view class="cover-mask"></view>
+
+			<view v-if="item.hot" class="flag">同学常点</view>
+
+			<view class="cover-text">
+				<text class="name">{{ item.name }}</text>
+				<view class="meta-row">
+					<text class="price">¥{{ item.price }}</text>
+					<text class="sep">·</text>
+					<text class="meta">{{ distanceText }}</text>
+					<text class="sep">·</text>
+					<text class="meta">{{ item.place }}</text>
+				</view>
+			</view>
 		</view>
 
-		<view class="body">
-			<view class="line-1">
-				<text class="name">{{ item.name }}</text>
-				<text class="price">¥{{ item.price }}</text>
-			</view>
-
-			<view class="line-2">
+		<!-- 卡下方：评分、拥堵状态、标签 -->
+		<view class="foot">
+			<view class="foot-left">
 				<rate-star :value="item.rating" :size="22" readonly />
 				<text class="rating">{{ Number(item.rating || 0).toFixed(1) }}</text>
-				<text class="sep">·</text>
-				<text class="meta">{{ distanceText }}</text>
-				<text class="sep">·</text>
-				<text class="meta">{{ item.place }}</text>
+				<text class="dot">·</text>
+				<view class="crowd">
+					<view class="u-dot" :style="{ background: crowd.color }"></view>
+					<text class="crowd-text">{{ crowd.short }}</text>
+				</view>
 			</view>
-
-			<view class="line-3">
-				<text v-for="t in item.tags" :key="t" class="tag">{{ t }}</text>
+			<view class="tags">
+				<text v-for="t in shownTags" :key="t" class="tag">{{ t }}</text>
 			</view>
 		</view>
 	</view>
@@ -31,8 +40,9 @@
 <script setup>
 import { computed } from 'vue'
 import RateStar from '../rate-star/rate-star.vue'
-import { formatDistance, walkTime } from '../../utils/format.js'
-import { MEALS } from '../../common/foods.js'
+import { formatDistance } from '../../utils/format.js'
+import { foodCover } from '../../utils/cover.js'
+import { getCrowd } from '../../utils/crowd.js'
 
 const props = defineProps({
 	item: { type: Object, required: true },
@@ -42,12 +52,10 @@ const props = defineProps({
 
 const emit = defineEmits(['tap'])
 
+const cover = computed(() => foodCover(props.item))
 const distanceText = computed(() => formatDistance(props.item.distance))
-
-const mealLabel = computed(() => {
-	const m = props.item.meals && props.item.meals[0]
-	return m ? MEALS[m].label : ''
-})
+const crowd = computed(() => getCrowd(props.item))
+const shownTags = computed(() => (props.item.tags || []).slice(0, 2))
 
 function onTap() {
 	emit('tap', props.item)
@@ -55,30 +63,33 @@ function onTap() {
 </script>
 
 <style scoped>
-.food-card {
+.card {
 	background: #fff;
-	border-radius: 28rpx;
+	border-radius: 32rpx;
 	overflow: hidden;
-	box-shadow: 0 8rpx 24rpx rgba(80, 40, 15, 0.06);
-	margin-bottom: 24rpx;
+	margin-bottom: 32rpx;
+	box-shadow: 0 4rpx 20rpx rgba(28, 25, 23, 0.06);
 }
+
+/* ---------- 封面 ---------- */
 .cover {
-	height: 180rpx;
 	position: relative;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	width: 100%;
+	height: 360rpx;
+	background: #efeae4;
 }
-.food-card--lg .cover {
-	height: 280rpx;
+.cover-img {
+	width: 100%;
+	height: 360rpx;
+	display: block;
 }
-.emoji {
-	font-size: 88rpx;
-	line-height: 1;
-	filter: drop-shadow(0 6rpx 12rpx rgba(0, 0, 0, 0.16));
-}
-.food-card--lg .emoji {
-	font-size: 132rpx;
+.cover-mask {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 200rpx;
+	background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 40%, rgba(0, 0, 0, 0.72) 100%);
 }
 .flag {
 	position: absolute;
@@ -88,79 +99,92 @@ function onTap() {
 	line-height: 40rpx;
 	padding: 0 16rpx;
 	border-radius: 20rpx;
-	background: rgba(255, 255, 255, 0.92);
-	color: #d94f10;
+	background: rgba(255, 255, 255, 0.94);
+	color: #c2410c;
 	font-size: 20rpx;
 	font-weight: 600;
 }
-.meal {
+.cover-text {
 	position: absolute;
-	top: 20rpx;
-	right: 20rpx;
-	height: 40rpx;
-	line-height: 40rpx;
-	padding: 0 16rpx;
-	border-radius: 20rpx;
-	background: rgba(0, 0, 0, 0.28);
-	color: #fff;
-	font-size: 20rpx;
-}
-.body {
-	padding: 24rpx 28rpx 28rpx;
-}
-.line-1 {
-	display: flex;
-	align-items: baseline;
-	justify-content: space-between;
+	left: 28rpx;
+	right: 28rpx;
+	bottom: 24rpx;
 }
 .name {
-	font-size: 32rpx;
-	font-weight: 650;
-	color: #211b16;
-	flex: 1;
+	display: block;
+	font-size: 36rpx;
+	font-weight: 700;
+	color: #fff;
+	letter-spacing: -0.4rpx;
+	text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.35);
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
-	margin-right: 16rpx;
 }
-.price {
-	font-size: 30rpx;
-	font-weight: 700;
-	color: #ff6b35;
-}
-.line-2 {
+.meta-row {
 	display: flex;
 	align-items: center;
-	margin-top: 10rpx;
+	margin-top: 8rpx;
 }
-.rating {
-	font-size: 22rpx;
-	color: #ffa726;
-	font-weight: 600;
-	margin-left: 8rpx;
+.price {
+	font-size: 34rpx;
+	font-weight: 700;
+	color: #fff;
+	text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.35);
 }
 .sep {
-	color: #d6ccc3;
+	color: rgba(255, 255, 255, 0.6);
 	margin: 0 10rpx;
 	font-size: 20rpx;
 }
 .meta {
 	font-size: 22rpx;
-	color: #6b6259;
+	color: rgba(255, 255, 255, 0.9);
+	text-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.3);
 }
-.line-3 {
+
+/* ---------- 卡下方 ---------- */
+.foot {
 	display: flex;
-	flex-wrap: wrap;
-	margin-top: 14rpx;
+	align-items: center;
+	justify-content: space-between;
+	padding: 22rpx 28rpx;
+}
+.foot-left {
+	display: flex;
+	align-items: center;
+}
+.rating {
+	font-size: 22rpx;
+	color: #b45309;
+	font-weight: 600;
+	margin-left: 6rpx;
+}
+.dot {
+	color: #d6cfc8;
+	margin: 0 10rpx;
+	font-size: 20rpx;
+}
+.crowd {
+	display: flex;
+	align-items: center;
+}
+.crowd-text {
+	font-size: 21rpx;
+	color: #78716c;
+}
+.tags {
+	display: flex;
+	flex-shrink: 0;
 }
 .tag {
 	height: 36rpx;
 	line-height: 36rpx;
 	padding: 0 14rpx;
 	border-radius: 18rpx;
-	background: #fff2ea;
-	color: #e2611f;
+	background: #faf7f3;
+	color: #78716c;
 	font-size: 20rpx;
-	margin-right: 12rpx;
+	margin-left: 10rpx;
 }
 </style>

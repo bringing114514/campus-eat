@@ -2,34 +2,35 @@
 import { onLaunch, onShow } from '@dcloudio/uni-app'
 
 onLaunch(() => {
-  console.log('[campus-eat] launch')
+	console.log('[campus-eat] launch')
 })
 onShow(() => {
-  console.log('[campus-eat] show')
+	console.log('[campus-eat] show')
 })
 </script>
 
 <style>
 /* ============================================================
-   设计 token —— 全套页面共用，禁止组件内重复硬编码色值
+   设计 token —— 「食堂点菜单」
+   一个强调色、大量留白、让图片说话
    ============================================================ */
 page {
-  --c-bg: #fff8f3;
+  --c-bg: #f7f6f3;
   --c-surface: #ffffff;
-  --c-ink: #211b16;
-  --c-ink-2: #6b6259;
-  --c-ink-3: #a79e95;
-  --c-primary: #ff6b35;
-  --c-primary-soft: #ffede4;
+  --c-ink: #1c1917;
+  --c-ink-2: #78716c;
+  --c-ink-3: #a8a29e;
+  --c-primary: #e8552d;
+  --c-primary-soft: #fdebe3;
   --c-accent: #2d6a4f;
-  --c-accent-soft: #e6f2ec;
-  --c-line: #f2e8e0;
-  --c-warn: #d94f4f;
+  --c-accent-soft: #e8f1ec;
+  --c-line: #efeae4;
+  --c-warn: #c53030;
   --r-sm: 16rpx;
-  --r-md: 28rpx;
+  --r-md: 32rpx;
   --r-lg: 40rpx;
-  --shadow-1: 0 8rpx 24rpx rgba(80, 40, 15, 0.06);
-  --shadow-2: 0 16rpx 48rpx rgba(80, 40, 15, 0.1);
+  --shadow-1: 0 4rpx 20rpx rgba(28, 25, 23, 0.06);
+  --shadow-2: 0 12rpx 40rpx rgba(28, 25, 23, 0.1);
 
   background-color: var(--c-bg);
   color: var(--c-ink);
@@ -41,19 +42,20 @@ page {
 view,
 text,
 scroll-view,
-button {
+button,
+image {
   box-sizing: border-box;
 }
 
 /* ---------------- 排版 ---------------- */
 .u-title-xl {
-  font-size: 52rpx;
+  font-size: 56rpx;
   font-weight: 700;
-  letter-spacing: -1rpx;
-  line-height: 1.25;
+  letter-spacing: -1.5rpx;
+  line-height: 1.2;
 }
 .u-title {
-  font-size: 36rpx;
+  font-size: 34rpx;
   font-weight: 650;
   letter-spacing: -0.4rpx;
 }
@@ -69,7 +71,7 @@ button {
 /* ---------------- 容器 ---------------- */
 .u-page {
   min-height: 100vh;
-  padding: 0 32rpx 48rpx;
+  padding: 0 32rpx 64rpx;
 }
 .u-card {
   background: var(--c-surface);
@@ -98,12 +100,11 @@ button {
   justify-content: center;
   font-size: 30rpx;
   font-weight: 600;
-  border: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
 }
 .u-btn--primary {
   background: var(--c-primary);
   color: #fff;
-  box-shadow: 0 12rpx 32rpx rgba(255, 107, 53, 0.28);
 }
 .u-btn--ghost {
   background: var(--c-primary-soft);
@@ -113,6 +114,12 @@ button {
   background: transparent;
   color: var(--c-ink-2);
   border: 2rpx solid var(--c-line);
+}
+/* 统一点击态：轻微内缩，给手感 */
+.u-btn:active,
+.u-tap:active {
+  transform: scale(0.98);
+  opacity: 0.92;
 }
 .u-btn[disabled] {
   opacity: 0.45;
@@ -125,18 +132,21 @@ button {
   height: 40rpx;
   padding: 0 16rpx;
   border-radius: 20rpx;
-  font-size: 22rpx;
+  font-size: 21rpx;
+  background: #faf7f3;
+  color: var(--c-ink-2);
+}
+.u-tag--accent {
   background: var(--c-primary-soft);
   color: var(--c-primary);
 }
-.u-tag--accent {
-  background: var(--c-accent-soft);
-  color: var(--c-accent);
-}
-.u-tag--line {
-  background: transparent;
-  color: var(--c-ink-2);
-  border: 1rpx solid var(--c-line);
+
+/* ---------------- 状态圆点 ---------------- */
+.u-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 5rpx;
+  margin-right: 8rpx;
 }
 
 /* ---------------- 表单 ---------------- */
@@ -144,16 +154,17 @@ button {
   height: 96rpx;
   padding: 0 28rpx;
   border-radius: var(--r-sm);
-  background: #fbf6f1;
+  background: #faf8f5;
   font-size: 28rpx;
   color: var(--c-ink);
+  border: 2rpx solid transparent;
+  transition: border-color 0.2s ease;
 }
 .u-input--error {
-  background: #fdf0f0;
-  border: 2rpx solid #f3c9c9;
+  background: #fdf5f5;
+  border-color: #f0cfcf;
 }
 
-/* ---------------- 分隔 ---------------- */
 .u-divider {
   height: 1rpx;
   background: var(--c-line);
