@@ -33,51 +33,51 @@ const CAMPUS = { lat: 30.72, lng: 103.96 }
  * （按分类轮换会出现麻辣烫配饺子图这种错配）
  */
 export const DISH_MAP = {
-	// 食堂（6 家）：炒菜 / 包子 / 砂锅 / 卤肉饭 / 红汤锅 / 煎饼
+	// 食堂（6 家）：炒菜 / 煎饼 / 砂锅 / 卤肉饭 / 红汤锅 / 包子
 	f001: 'chaocai',
-	f002: 'baozi',
+	f002: 'jidanbing',
 	f003: 'shaguo',
 	f004: 'lurou',
 	f005: 'malatang',
-	f006: 'jidanbing',
+	f006: 'baozi',
 
-	// 面食（8 家）：抄手 / 拌面 / 汤面 / 馄饨汤 / 米粉汤 / 水饺，同类轮换
+	// 面食（6 家）：抄手 / 拌面 / 汤面 / 馄饨汤 / 米粉汤 / 水饺，全部不重复
 	f007: 'chaoshou',
 	f009: 'ranmian',
 	f020: 'lamian',
-	f032: 'shaxian',
+	f032: 'chaoshou2',
 	f035: 'luosifen',
 	f040: 'shuijiao',
 
-	// 小吃（7 家）：锅盔 / 烤冷面 / 灌饼 / 汤粉 / 烤串 / 砂锅煮物 / 麻辣烫
+	// 小吃（7 家）：锅盔 / 烤冷面 / 炸物 / 汤粉 / 烤串 / 砂锅煮物 / 麻辣烫
 	f008: 'guokui',
 	f011: 'kaolengmian',
-	f012: 'jidanbing',
-	f013: 'feichangfen',
+	f012: 'youtiao',
+	f013: 'luosifen2',
 	f015: 'boboji',
 	f029: 'guandongzhu',
-	f036: 'malatang',
+	f036: 'maocai',
 
-	// 川菜（4 家）：米粉 / 香锅 / 炒菜 / 酸菜鱼
+	// 川菜（4 家）：米粉 / 香锅 / 宫保鸡丁 / 酸菜鱼
 	f010: 'feichangfen',
 	f014: 'xiangguo',
-	f031: 'chaocai',
+	f031: 'kungpao',
 	f038: 'suancaiyu',
 
-	// 快餐（7 家）：炒饭 / 炒粉 / 卤肉饭 / 馄饨汤 / 石锅拌饭 / 砂锅 / 沙拉
+	// 快餐（7 家）：炒饭 / 炒粉 / 汤饭 / 馄饨汤 / 石锅拌饭 / 煲仔饭 / 沙拉
 	f016: 'chaofan',
 	f017: 'chaomifen',
-	f018: 'lurou',
+	f018: 'braised',
 	f019: 'shaxian',
 	f034: 'banshi',
-	f037: 'shaguo',
+	f037: 'claypot',
 	f039: 'shala',
 
-	// 烧烤（4 家）：烤串 / 烤串 / 烤鸡，只有三张能用的烤物图
+	// 烧烤（4 家）：烤串 / 炸串 / 烤鸡 / 烤肉
 	f027: 'shaokao',
-	f028: 'boboji',
+	f028: 'zhachuan',
 	f030: 'zhaji',
-	f033: 'shaokao',
+	f033: 'kaorou',
 
 	// 饮品（3 家）：冰茶 / 珍珠奶茶 / 奶饮
 	f021: 'ningmengcha',
