@@ -1,4 +1,4 @@
-﻿{
+{
 	"pages": [
 		{
 			"path": "pages/index/index",
@@ -31,6 +31,12 @@
 			"path": "pages/detail/detail",
 			"style": {
 				"navigationBarTitleText": "店铺详情"
+			}
+		},
+		{
+			"path": "pages/decision/decision",
+			"style": {
+				"navigationBarTitleText": "今天吃啥"
 			}
 		},
 		{

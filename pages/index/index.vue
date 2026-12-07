@@ -2,31 +2,12 @@
 	<view class="page">
 		<view :style="{ height: statusBarHeight + 'px' }"></view>
 
-		<!-- 品牌 -->
 		<view class="header">
 			<text class="brand">今天吃啥</text>
-			<text class="brand-sub">成都学院 · 周边 {{ total }} 家</text>
+			<text class="brand-sub">{{ total }} 家在附近</text>
 		</view>
 
-		<!-- 时间 · 时段 + 天气 -->
-		<view class="context-row">
-			<view class="context" @tap="choosePeriod">
-				<text class="context-clock">{{ clock }}</text>
-				<text class="context-sep">·</text>
-				<text class="context-label">{{ periodLabel }}</text>
-				<text class="context-switch">切换</text>
-			</view>
-			<view class="weather">
-				<text class="weather-emoji">{{ weather.emoji }}</text>
-				<view class="weather-meta">
-					<text class="weather-text">{{ weather.text }}</text>
-					<text v-if="weather.temp !== null" class="weather-temp">{{ Math.round(weather.temp) }}°C</text>
-				</view>
-			</view>
-		</view>
-		<text class="hint">{{ periodHint }}</text>
-
-		<!-- 摇一摇 -->
+		<!-- 摇一摇：空表加权随机 -->
 		<view class="shake-zone">
 			<view class="shake-btn" :class="{ 'shake-btn--rolling': rolling }" @tap="handleShake">
 				<text class="shake-emoji">🎲</text>
@@ -38,39 +19,39 @@
 			</block>
 			<block v-else>
 				<text class="shake-title">摇一摇</text>
-				<text class="shake-hint">{{ supported ? '摇手机，或者点上面也行' : '当前端不支持摇一摇，点上面也行' }}</text>
+				<text class="shake-hint">让运气替你决定</text>
 			</block>
 		</view>
 
-		<!-- 摇到的结果 -->
+		<!-- 填表入口 -->
+		<view class="entry u-tap" @tap="goDecision">
+			<view class="entry-left">
+				<text class="entry-title">不想摇？说说你想吃啥</text>
+				<text class="entry-sub">预算 · 辣度 · 距离 · 几个人</text>
+			</view>
+			<text class="entry-arrow">›</text>
+		</view>
+
+		<!-- 摇出的结果 -->
 		<view v-if="result && !rolling" class="result">
 			<view class="result-head">
 				<text class="result-label">就它了</text>
-				<text class="result-close" @tap="result = null">收起</text>
+				<text class="result-more" @tap="handleShake">再摇一次</text>
 			</view>
 			<food-card :item="result" @tap="goDetail(result)" />
-			<view class="result-actions">
-				<view class="u-btn u-btn--ghost result-btn" @tap="handleShake">再摇一次</view>
-				<view class="u-btn u-btn--primary result-btn" @tap="goDetail(result)">看看这家</view>
+			<view class="reason-box">
+				<text class="reason-label">为什么是它</text>
+				<text class="reason-text">{{ reason }}</text>
 			</view>
 		</view>
 
-		<!-- 推荐列表 -->
+		<!-- 列表 -->
 		<view class="section-head">
-			<text class="u-title">{{ periodLabel }} · 同学常点</text>
-			<text class="section-more" @tap="goCategory">全部 {{ periodPool.length }} 家 ›</text>
+			<text class="u-title">同学常点</text>
+			<text class="section-more" @tap="goCategory">全部 {{ total }} 家 ›</text>
 		</view>
 
 		<food-card v-for="it in recommendList" :key="it._id" :item="it" @tap="goDetail(it)" />
-
-		<empty-state
-			v-if="!recommendList.length"
-			emoji="🌙"
-			title="这个点儿没得选了"
-			desc="换个时段看看，或者去分类页逛逛"
-			action-text="去分类页"
-			@action="goCategory"
-		/>
 	</view>
 </template>
 
@@ -78,59 +59,47 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import FoodCard from '../../components/food-card/food-card.vue'
-import EmptyState from '../../components/empty-state/empty-state.vue'
-import { useContext } from '../../composables/useContext.js'
-import { useShake } from '../../composables/useShake.js'
 import { useFoodList } from '../../composables/useFoods.js'
-import { MEALS } from '../../common/foods.js'
-import { pickRandom } from '../../utils/format.js'
+import { emptyCondition, decide, weightedPick, reasonOf } from '../../composables/useDecision.js'
 
 const statusBarHeight = ref(20)
 const result = ref(null)
-const manualPeriod = ref('')
+const reason = ref('')
 const rolling = ref(false)
 const rollText = ref('')
 
-const { clock, period, periodLabel, periodHint, weather, loadWeather } = useContext()
 const { list: allFoods, loadAll } = useFoodList()
 
 const total = computed(() => allFoods.value.length)
-const effectivePeriod = computed(() => manualPeriod.value || period.value)
-
-/** 当前时段的候选池：按距离从近到远 */
-const periodPool = computed(() =>
-	allFoods.value
-		.filter((it) => (it.meals || []).includes(effectivePeriod.value))
-		.sort((a, b) => a.distance - b.distance)
-)
-
-/** 首页推荐：热门优先，其次评分 */
 const recommendList = computed(() =>
-	[...periodPool.value].sort((a, b) => b.hot - a.hot || b.rating - a.rating).slice(0, 4)
+	[...allFoods.value].sort((a, b) => b.hot - a.hot || b.rating - a.rating).slice(0, 4)
 )
 
-const { supported, shaking } = useShake(() => triggerShake())
+/** 空表：所有维度"都行"，算法走默认权重 */
+const cond = emptyCondition()
 
 let rollTimer = null
 
 /**
- * 摇一摇：800ms 老虎机式滚动后定格
- * 用 75ms 间隔共 10 次文本切换（不是逐帧 setData，小程序扛得住）
+ * 摇一摇：先把候选池跑一遍打分，再加权随机取一家
+ * 不是取最高分，好店概率更高但保留惊喜
  */
 function triggerShake() {
 	if (rolling.value) return
-	const pool = periodPool.value
-	if (!pool.length) {
-		uni.showToast({ title: '这个时段没有候选', icon: 'none' })
+	const d = decide(allFoods.value, cond)
+	if (!d.top.length) {
+		uni.showToast({ title: '暂时没有候选', icon: 'none' })
 		return
 	}
-	const final = pickRandom(pool, result.value && result.value._id)
+	const final = weightedPick(d.top)
 	rolling.value = true
 	result.value = null
+
 	uni.vibrateShort({ type: 'medium' })
 
 	let n = 0
 	rollTimer = setInterval(() => {
+		const pool = d.top.map((x) => x.shop)
 		rollText.value = pool[Math.floor(Math.random() * pool.length)].name
 		n++
 		if (n >= 10) {
@@ -139,6 +108,7 @@ function triggerShake() {
 			rolling.value = false
 			rollText.value = ''
 			result.value = final
+			reason.value = reasonOf(final, cond)
 			uni.vibrateShort({ type: 'light' })
 		}
 	}, 75)
@@ -148,15 +118,8 @@ function handleShake() {
 	triggerShake()
 }
 
-function choosePeriod() {
-	const keys = Object.keys(MEALS)
-	uni.showActionSheet({
-		itemList: keys.map((k) => `${MEALS[k].label}  ${MEALS[k].range}`),
-		success: (res) => {
-			manualPeriod.value = keys[res.tapIndex]
-			result.value = null
-		}
-	})
+function goDecision() {
+	uni.navigateTo({ url: '/pages/decision/decision' })
 }
 
 function goDetail(item) {
@@ -174,7 +137,6 @@ onMounted(() => {
 	} catch (e) {
 		statusBarHeight.value = 20
 	}
-	loadWeather()
 	loadAll()
 })
 
@@ -212,86 +174,14 @@ onShow(() => {
 	color: #a8a29e;
 }
 
-/* ---------- 场景 ---------- */
-.context-row {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	margin-top: 40rpx;
-}
-.context {
-	display: flex;
-	align-items: center;
-}
-.context-clock {
-	font-size: 40rpx;
-	font-weight: 700;
-	color: #1c1917;
-	letter-spacing: -1rpx;
-	font-variant-numeric: tabular-nums;
-}
-.context-sep {
-	margin: 0 12rpx;
-	color: #d6cfc8;
-	font-size: 26rpx;
-}
-.context-label {
-	font-size: 28rpx;
-	font-weight: 600;
-	color: #e8552d;
-}
-.context-switch {
-	margin-left: 16rpx;
-	font-size: 20rpx;
-	color: #a8a29e;
-	border: 1rpx solid #e7e1da;
-	border-radius: 16rpx;
-	padding: 3rpx 14rpx;
-}
-.weather {
-	display: flex;
-	align-items: center;
-	background: #fff;
-	border-radius: 30rpx;
-	padding: 10rpx 22rpx;
-	box-shadow: 0 4rpx 16rpx rgba(28, 25, 23, 0.05);
-}
-.weather-emoji {
-	font-size: 32rpx;
-	margin-right: 10rpx;
-}
-.weather-meta {
-	display: flex;
-	flex-direction: column;
-}
-.weather-text {
-	font-size: 21rpx;
-	color: #78716c;
-	line-height: 1.25;
-}
-.weather-temp {
-	font-size: 21rpx;
-	color: #1c1917;
-	font-weight: 600;
-	line-height: 1.25;
-}
-.hint {
-	display: block;
-	margin-top: 10rpx;
-	font-size: 24rpx;
-	color: #a8a29e;
-}
-
 /* ---------- 摇一摇 ---------- */
 .shake-zone {
-	margin-top: 48rpx;
+	margin-top: 72rpx;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	min-height: 300rpx;
 }
 
-/* 常态：极缓慢呼吸，暗示可以点 */
 @keyframes breathe {
 	0%,
 	100% {
@@ -303,7 +193,6 @@ onShow(() => {
 		box-shadow: 0 24rpx 52rpx rgba(232, 85, 45, 0.3);
 	}
 }
-/* 滚动中：快速旋转 */
 @keyframes rollspin {
 	from {
 		transform: rotate(0deg) scale(0.96);
@@ -314,9 +203,9 @@ onShow(() => {
 }
 
 .shake-btn {
-	width: 196rpx;
-	height: 196rpx;
-	border-radius: 98rpx;
+	width: 216rpx;
+	height: 216rpx;
+	border-radius: 108rpx;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -327,13 +216,13 @@ onShow(() => {
 	animation: rollspin 0.45s linear infinite;
 }
 .shake-emoji {
-	font-size: 78rpx;
+	font-size: 88rpx;
 	line-height: 1;
 }
 
 .shake-title {
-	margin-top: 22rpx;
-	font-size: 30rpx;
+	margin-top: 24rpx;
+	font-size: 32rpx;
 	font-weight: 700;
 	color: #1c1917;
 }
@@ -343,11 +232,41 @@ onShow(() => {
 	color: #a8a29e;
 }
 .roll-text {
-	margin-top: 22rpx;
+	margin-top: 24rpx;
 	font-size: 30rpx;
 	font-weight: 700;
 	color: #e8552d;
-	letter-spacing: -0.4rpx;
+}
+
+/* ---------- 填表入口 ---------- */
+.entry {
+	margin-top: 44rpx;
+	background: #fff;
+	border-radius: 28rpx;
+	padding: 28rpx 30rpx;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	box-shadow: 0 4rpx 20rpx rgba(28, 25, 23, 0.05);
+}
+.entry-left {
+	flex: 1;
+}
+.entry-title {
+	display: block;
+	font-size: 28rpx;
+	font-weight: 600;
+	color: #1c1917;
+}
+.entry-sub {
+	display: block;
+	margin-top: 6rpx;
+	font-size: 22rpx;
+	color: #a8a29e;
+}
+.entry-arrow {
+	font-size: 34rpx;
+	color: #c9c2bb;
 }
 
 /* ---------- 结果 ---------- */
@@ -365,21 +284,28 @@ onShow(() => {
 	font-weight: 700;
 	color: #e8552d;
 }
-.result-close {
+.result-more {
 	font-size: 22rpx;
 	color: #a8a29e;
 }
-.result-actions {
-	display: flex;
+.reason-box {
 	margin-top: 4rpx;
+	background: #fff;
+	border-radius: 20rpx;
+	padding: 22rpx 26rpx;
+	box-shadow: 0 4rpx 16rpx rgba(28, 25, 23, 0.05);
 }
-.result-btn {
-	flex: 1;
-	height: 88rpx;
-	margin-right: 20rpx;
+.reason-label {
+	display: block;
+	font-size: 20rpx;
+	color: #a8a29e;
 }
-.result-btn:last-child {
-	margin-right: 0;
+.reason-text {
+	display: block;
+	margin-top: 8rpx;
+	font-size: 26rpx;
+	color: #1c1917;
+	line-height: 1.6;
 }
 
 /* ---------- 列表 ---------- */
@@ -387,7 +313,7 @@ onShow(() => {
 	display: flex;
 	align-items: baseline;
 	justify-content: space-between;
-	margin: 48rpx 0 24rpx;
+	margin: 52rpx 0 24rpx;
 }
 .section-more {
 	font-size: 24rpx;

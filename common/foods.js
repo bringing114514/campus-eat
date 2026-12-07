@@ -75,6 +75,23 @@ export const DISH_MAP = {
 	f040: 'shuijiao'
 }
 
+/**
+ * 辣度标注：0 不辣 / 1 微辣 / 2 中辣 / 3 特辣
+ * 按菜品实际口味标注，用于决策引擎的辣度匹配
+ */
+export const SPICY_MAP = {
+	f001: 2, f002: 0, f003: 1, f004: 0, f005: 2,
+	f006: 0, f007: 2, f008: 1, f009: 2, f010: 2,
+	f011: 1, f012: 0, f013: 2, f014: 3, f015: 3,
+	f016: 1, f017: 3, f018: 1, f019: 0, f020: 1,
+	f021: 0, f022: 0, f023: 0, f024: 0, f025: 0,
+	f026: 0, f027: 2, f028: 2, f029: 0, f030: 1,
+	f031: 2, f032: 2, f033: 1, f034: 1, f035: 1,
+	f036: 2, f037: 0, f038: 2, f039: 0, f040: 0
+}
+
+export const SPICY_LABEL = ['不辣', '微辣', '中辣', '特辣']
+
 function f(id, name, cat, place, price, rating, dist, tags, meals, hours, cover, emoji, intro, dLat, dLng, hot = 0) {
 	const slot = DISH_MAP[id]
 	return {
@@ -91,6 +108,7 @@ function f(id, name, cat, place, price, rating, dist, tags, meals, hours, cover,
 		cover,
 		emoji,
 		img: slot ? `/static/dishes/${slot}.jpg` : '',
+		spicy: SPICY_MAP[id] !== undefined ? SPICY_MAP[id] : 0,
 		intro,
 		hot,
 		location: { latitude: CAMPUS.lat + dLat, longitude: CAMPUS.lng + dLng },
